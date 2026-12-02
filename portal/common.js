@@ -7,6 +7,7 @@ const fmtDate = ms => new Date(ms).toLocaleString(undefined, { weekday: "short",
 const fmtDay = ms => new Date(ms).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 const fmtSize = b => (b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1024 / 1024).toFixed(1) + " MB");
 const HOUR = 3600000;
+const fmtDuration = h => h <= 48 ? `${h} hours` : `${+(h / 24).toFixed(1)} days`;
 
 // Server time keeps every countdown accurate even if the visitor's clock is off.
 let clockOffset = 0;
@@ -39,7 +40,7 @@ function timerHtml(p, { admin = false } = {}) {
   const hours = p.durationHours || 36;
   if (p.status === "estimate") {
     return `<div class="timer"><div class="timer-top"><span class="label">Delivery time</span></div>
-      <p class="msg"><b>${hours} hours</b> ${admin ? "once the client approves" : "from when you approve this estimate"}.</p></div>`;
+      <p class="msg"><b>${fmtDuration(hours)}</b> ${admin ? "once the client approves" : "from when you approve this estimate"}.</p></div>`;
   }
   if (p.status === "done") {
     return `<div class="timer finished"><div class="timer-top"><span class="label">Completed</span>

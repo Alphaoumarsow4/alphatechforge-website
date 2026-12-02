@@ -103,6 +103,8 @@ async function createProjectFromBooking(db, env, session, origin) {
   // Add-ons like Rush delivery shorten the delivery time (speedFactor 0.5 = half the time).
   const speed = addons.reduce((f, a) => f * (a.speedFactor || 1), 1);
   const hours = Math.max(1, Math.round((pkg.durationHours || 36) * speed));
+  const deliveryText = speed === 1 && pkg.deliveryLabel ? pkg.deliveryLabel
+    : hours <= 48 ? `${hours} hours` : `${+(hours / 24).toFixed(1)} days`;
   const notes = [
     meta.notes && meta.notes !== "-" ? `Client notes: ${meta.notes}` : "",
     String(meta.care_plan || "").startsWith("requested") ? `Care plan requested (${money(catalog.carePlan.price * 100)}/month from launch).` : ""
@@ -133,7 +135,7 @@ async function createProjectFromBooking(db, env, session, origin) {
     subject: `Your ${pkg.name} website is booked`,
     lines: [
       name ? `Hi ${name.split(" ")[0]},` : "Hi,",
-      `Thank you for booking the ${pkg.name} package. Your project is set up and your delivery countdown (${hours} hours) has started.`,
+      `Thank you for booking the ${pkg.name} package. Your project is set up and your delivery countdown (${deliveryText}) has started.`,
       "In your client portal you can follow progress, send us your content and files, and message us. Sign in with this email address."
     ],
     button: { label: "Open your client portal", url: `${origin}/portal/` }
@@ -141,7 +143,7 @@ async function createProjectFromBooking(db, env, session, origin) {
   await notifyAdmins(env, {
     subject: `New booking: ${pkg.name} website`,
     lines: [`${name || email} (${email}) booked the ${pkg.name} package${addons.length ? ` with ${addons.map(a => a.name).join(", ")}` : ""}.`,
-      `Delivery due in ${hours} hours.`, notes].filter(Boolean),
+      `Delivery due within ${deliveryText}.`, notes].filter(Boolean),
     button: { label: "Open admin dashboard", url: `${origin}/portal/admin.html` }
   });
 }

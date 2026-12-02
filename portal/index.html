@@ -100,7 +100,7 @@
         <div class="lines">${p.payments.map((x, i) => `<div><span class="muted">${esc(x.label)}${i === 0 ? " (due now)" : ""}</span><span class="amt">${money(x.amountCents)}</span></div>`).join("")}</div>
         ${termsBox}
         <div><button class="btn primary" type="button" data-pay="${p.id}" data-payment="${due[0].id}">Approve &amp; pay ${money(due[0].amountCents)}</button></div>
-        <p class="muted small" style="margin:0">Your ${p.durationHours || 36}-hour delivery countdown starts as soon as this payment goes through. Questions? Send us a message below first.</p>
+        <p class="muted small" style="margin:0">Your delivery countdown (${fmtDuration(p.durationHours || 36)}) starts as soon as this payment goes through. Questions? Send us a message below first.</p>
       </div>` : "";
 
     const payments = !estimate && p.payments.length ? `<details class="sec" data-key="${p.id}-pay"${due.length ? " open" : ""}><summary>Payments ${due.length ? `<span class="pill warn">${due.length} due</span>` : `<span class="pill ok">Up to date</span>`}</summary>

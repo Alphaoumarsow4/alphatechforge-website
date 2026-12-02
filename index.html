@@ -613,6 +613,8 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   // ===== Website packages & booking (prices come from /catalog.json) =====
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = cents => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
+  // Up to 48 hours is shown in hours, longer in days (e.g. 120 -> "5 days").
+  const fmtDuration = h => h <= 48 ? `${h} hours` : `${+(h / 24).toFixed(1)} days`;
   const tickIcon = '<span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span>';
   let catalog = null, chosen = null;
 
@@ -634,7 +636,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         ${p.featured ? '<span class="pkg-badge">Most popular</span>' : ''}
         <div><h3>${esc(p.name)}</h3><p class="for">${esc(p.blurb)}</p></div>
         <div class="amount"><strong>${money(p.price * 100)}</strong><small>one-time</small></div>
-        <ul>${p.features.map(f => `<li>${tickIcon}<span>${esc(f)}</span></li>`).join('')}${p.durationHours ? `<li>${tickIcon}<span><b>Delivered within ${p.durationHours} hours</b></span></li>` : ''}</ul>
+        <ul>${p.features.map(f => `<li>${tickIcon}<span>${esc(f)}</span></li>`).join('')}${p.durationHours ? `<li>${tickIcon}<span><b>Delivered within ${p.deliveryLabel || fmtDuration(p.durationHours)}</b></span></li>` : ''}</ul>
         <p class="terms-line">${termsText(p)}</p>
         <button class="btn${p.featured ? ' primary' : ''}" type="button" data-book="${esc(p.id)}">Book ${esc(p.name)}</button>
       </article>`).join('');
@@ -654,12 +656,12 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
     const hours = Math.max(1, Math.round(base * speed));
     catalog.addons.filter(a => a.speedFactor).forEach(a => {
       const note = document.querySelector(`[data-note="${a.id}"]`);
-      if (note) note.textContent = `Delivered within ${Math.max(1, Math.round(base * a.speedFactor))} hours instead of ${base}`;
+      if (note) note.textContent = `Delivered within ${fmtDuration(Math.max(1, Math.round(base * a.speedFactor)))} instead of ${chosen.deliveryLabel || fmtDuration(base)}`;
     });
     $('#sched').innerHTML = `<div><span>Project total</span><span>${money(total)}</span></div>` +
       parts.slice(1).map(p => `<div><span>${esc(p.label)} (${p.percent}%)</span><span>${money(p.amt)}</span></div>`).join('') +
       ($('#care-plan').checked ? `<div><span>${esc(catalog.carePlan.name)}, from launch</span><span>${money(catalog.carePlan.price * 100)}/mo</span></div>` : '') +
-      `<div><span>Delivery</span><span>within ${hours} hours of payment</span></div>` +
+      `<div><span>Delivery</span><span>within ${speed === 1 && chosen.deliveryLabel ? chosen.deliveryLabel : fmtDuration(hours)} of payment</span></div>` +
       `<div class="due"><span>Due today${parts.length > 1 ? ' (' + parts[0].percent + '%)' : ''}</span><span>${money(parts[0].amt)}</span></div>`;
   }
   document.addEventListener('click', e => {
