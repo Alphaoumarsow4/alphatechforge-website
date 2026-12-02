@@ -17,6 +17,14 @@
 .items-edit .it{display:grid;grid-template-columns:1fr 130px 38px;gap:8px}
 .client-line{font-size:13.5px;color:var(--muted);margin-top:2px}
 .client-line a{color:var(--muted)}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:10px}
+.rev-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.rev-stars{color:var(--gold);letter-spacing:2px;font-size:17px}
+.rev-stars .off{color:var(--line-2)}
+.rev-body{margin:0;white-space:pre-line;overflow-wrap:anywhere;line-height:1.6}
+.rev-actions{display:flex;gap:8px;flex-wrap:wrap}
+.rev-filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.rev-filter button[aria-pressed=true]{border-color:var(--gold);color:var(--gold-2)}
 </style>
 </head>
 <body>
@@ -45,7 +53,7 @@
 
   <section id="dash" hidden>
     <div class="toolbar">
-      <div><span class="eyebrow">Admin dashboard</span><h1>Projects</h1></div>
+      <div><span class="eyebrow">Admin dashboard</span><h1 id="dash-title">Projects</h1></div>
       <button class="btn primary" type="button" id="new-btn">+ New project or estimate</button>
     </div>
     <div class="stats" id="stats"></div>
@@ -54,8 +62,17 @@
       <button type="button" role="tab" data-tab="estimate" aria-selected="false">Estimates<span class="count" id="c-estimate">0</span></button>
       <button type="button" role="tab" data-tab="done" aria-selected="false">Completed<span class="count" id="c-done">0</span></button>
       <button type="button" role="tab" data-tab="cancelled" aria-selected="false">Cancelled<span class="count" id="c-cancelled">0</span></button>
+      <button type="button" role="tab" data-tab="reviews" aria-selected="false">Reviews<span class="count" id="c-reviews" title="Waiting for approval">0</span></button>
     </div>
     <div class="projects" id="projects"></div>
+    <div id="reviews-panel" hidden>
+      <div class="rev-filter" id="rev-filter">
+        <button class="btn small" type="button" data-rf="pending" aria-pressed="true">Waiting for approval</button>
+        <button class="btn small" type="button" data-rf="approved" aria-pressed="false">Published</button>
+        <button class="btn small" type="button" data-rf="hidden" aria-pressed="false">Hidden</button>
+      </div>
+      <div class="projects" id="reviews-list"></div>
+    </div>
   </section>
 </main>
 
@@ -166,7 +183,55 @@
       </div></article>`;
   }
 
+  // ---------- Reviews ----------
+  let reviews = [], revFilter = "pending";
+  const revStars = n => `<span class="rev-stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
+  function revCard(r) {
+    const pill = r.status === "approved" ? '<span class="pill ok">Published</span>' : r.status === "hidden" ? '<span class="pill mute">Hidden</span>' : '<span class="pill warn">Waiting</span>';
+    const btn = (to, label, cls = "") => `<button class="btn small ${cls}" type="button" data-rev="${esc(r.id)}" data-to="${to}">${label}</button>`;
+    return `<article class="rev">
+      <div class="rev-head"><div>${revStars(r.rating)}
+        <div class="client-line"><b style="color:var(--text)">${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""} · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>
+        <div class="client-line">${r.verified ? '<span style="color:var(--ok)">✓ Verified client</span> · ' : "Not matched to a client project · "}${r.service ? esc(r.service) + " · " : ""}Sent ${fmtDate(r.createdAt)}</div></div>${pill}</div>
+      <p class="rev-body">${esc(r.body)}</p>
+      <div class="rev-actions">${r.status !== "approved" ? btn("approved", "✓ Publish", "primary") : ""}${r.status !== "hidden" ? btn("hidden", r.status === "approved" ? "Unpublish" : "Hide") : ""}${btn("delete", "Delete", "danger")}</div>
+    </article>`;
+  }
+  function renderReviews() {
+    $("#c-reviews").textContent = reviews.filter(r => r.status === "pending").length;
+    $$("#rev-filter [data-rf]").forEach(b => {
+      const n = reviews.filter(r => r.status === b.dataset.rf).length;
+      b.setAttribute("aria-pressed", String(b.dataset.rf === revFilter));
+      b.dataset.label ||= b.textContent;
+      b.textContent = `${b.dataset.label} (${n})`;
+    });
+    const list = reviews.filter(r => r.status === revFilter);
+    $("#reviews-list").innerHTML = list.length ? list.map(revCard).join("") : `<div class="empty">${revFilter === "pending" ? "No reviews waiting. New reviews show up here and you'll get an email." : "Nothing here yet."}</div>`;
+  }
+  async function loadReviews() {
+    reviews = (await api("/api/admin/reviews")).reviews;
+    renderReviews();
+  }
+  $("#rev-filter").addEventListener("click", e => {
+    const b = e.target.closest("[data-rf]"); if (!b) return;
+    revFilter = b.dataset.rf; renderReviews();
+  });
+  $("#reviews-list").addEventListener("click", async e => {
+    const b = e.target.closest("[data-rev]"); if (!b) return;
+    const r = reviews.find(x => x.id === b.dataset.rev), to = b.dataset.to;
+    if (to === "delete" && !confirm(`Delete ${r.name}'s review for good?`)) return;
+    b.disabled = true;
+    try {
+      await api(`/api/admin/reviews/${encodeURIComponent(r.id)}`, to === "delete" ? { method: "DELETE" } : { method: "PATCH", body: { status: to } });
+      toast(to === "approved" ? "Review published on the website" : to === "hidden" ? "Review hidden" : "Review deleted");
+      await loadReviews();
+    } catch (x) { toast(x.message, true); b.disabled = false; }
+  });
+
   function render() {
+    $("#projects").hidden = tab === "reviews";
+    $("#reviews-panel").hidden = tab !== "reviews";
+    $("#dash-title").textContent = tab === "reviews" ? "Reviews" : "Projects";
     const open = rememberOpen($("#projects"));
     const groups = {
       active: projects.filter(isActive).sort((a, b) => (a.dueAt || Infinity) - (b.dueAt || Infinity)),
@@ -175,7 +240,7 @@
       cancelled: projects.filter(p => p.status === "cancelled")
     };
     Object.entries(groups).forEach(([k, v]) => $("#c-" + k).textContent = v.length);
-    const list = groups[tab];
+    const list = groups[tab] || [];
     $("#projects").innerHTML = list.length ? list.map(card).join("") : `<div class="empty">Nothing here yet.</div>`;
     restoreOpen($("#projects"), open);
 
@@ -349,8 +414,12 @@
     if (!me.isAdmin) { $("#denied-msg").textContent = `You're signed in as ${me.email}, which isn't an admin account.`; $("#denied").hidden = false; return; }
     $("#who").hidden = false; $("#who-email").textContent = me.email;
     $("#dash").hidden = false;
-    await load().catch(x => toast(x.message, true));
-    setInterval(() => { if (!document.hidden && !isBusy(root) && !dlg.open) load().catch(() => {}); }, 60000);
+    if (location.hash === "#reviews") {
+      tab = "reviews";
+      $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab === tab)));
+    }
+    await Promise.all([load().catch(x => toast(x.message, true)), loadReviews().catch(x => toast(x.message, true))]);
+    setInterval(() => { if (!document.hidden && !isBusy(root) && !dlg.open) { load().catch(() => {}); loadReviews().catch(() => {}); } }, 60000);
   })();
 })();
 </script>

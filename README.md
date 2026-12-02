@@ -121,3 +121,18 @@ and due-soon projects highlighted, and is where projects, estimates, payment req
 6. **Redeploy**, then sign in at `/portal/` with your admin email and open `/portal/admin.html`.
 
 If `DB` is missing the portal shows "The client portal isn't set up yet", and the rest of the site keeps working.
+
+## Reviews
+
+The homepage has a **Reviews** section. Anyone can leave a star rating and a short review with the
+**Leave a review** button. Nothing appears on the site until you approve it.
+
+- New reviews are emailed to the `ADMIN_EMAILS` addresses and wait in the admin dashboard under the **Reviews** tab,
+  where you can **Publish**, **Hide** (or unpublish) or **Delete** them.
+- A review gets a **Verified client** badge automatically when its email matches a client with a real project
+  (booked, in progress or completed) in the portal.
+- Reviewer emails are never shown on the website. Links are not allowed in reviews, and each email/network can
+  submit only a few reviews per day.
+- Reviews are stored in the same D1 database (`DB`); the table is created automatically. If `DB` isn't set up,
+  the section simply shows "No reviews yet".
+- Only publish genuine reviews from real clients; edited or invented reviews can break FTC and platform rules.

@@ -33,7 +33,12 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS stripe_events (id TEXT PRIMARY KEY, created_at INTEGER NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS credentials (
      email TEXT PRIMARY KEY, hash TEXT NOT NULL, salt TEXT NOT NULL, iterations INTEGER NOT NULL,
-     failed_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER, updated_at INTEGER NOT NULL)`
+     failed_count INTEGER NOT NULL DEFAULT 0, locked_until INTEGER, updated_at INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS reviews (
+     id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, role TEXT, service TEXT,
+     rating INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 0,
+     ip_hash TEXT, created_at INTEGER NOT NULL, approved_at INTEGER)`,
+  `CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews (status, approved_at)`
 ];
 
 let schemaReady = false;

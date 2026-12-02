@@ -209,9 +209,41 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .secure{display:flex;gap:8px;font-size:13px;color:var(--muted);margin:0}
 
+
+/* Reviews */
+.reviews-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.rating-sum{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:15px}
+.rating-sum strong{font-size:40px;line-height:1;color:var(--text);letter-spacing:-.02em}
+.stars{display:inline-flex;gap:2px;color:var(--gold)}
+.stars svg{width:18px;height:18px}
+.stars .off{color:var(--line-2)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{display:flex;flex-direction:column;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:0}
+.review blockquote{margin:0;color:#d8dbe0;font-size:15.5px;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.review figcaption{margin-top:auto;display:grid;gap:3px;padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+.review figcaption b{color:var(--text);font-weight:600}
+.review figcaption span{color:var(--muted);font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:5px;color:var(--gold-2);font-size:12px;font-weight:600}
+.badge svg{width:13px;height:13px}
+.reviews-empty{text-align:center;padding:44px 20px;border:1px dashed var(--line-2);border-radius:var(--radius);color:var(--muted)}
+.reviews-empty p{margin:0 0 18px}
+.reviews-more{display:flex;justify-content:center;margin-top:28px}
+.star-input{border:0;margin:0;padding:0;display:grid;gap:7px}
+.star-input legend{font-size:13.5px;font-weight:600;color:#d8dbe0;padding:0;margin-bottom:7px}
+.star-row{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}
+.star-row input{position:absolute;opacity:0;width:1px;height:1px}
+.star-row label{cursor:pointer;color:var(--line-2);transition:color .12s,transform .12s}
+.star-row label svg{width:34px;height:34px}
+.star-row label:hover,.star-row label:hover~label,.star-row input:checked~label{color:var(--gold)}
+.star-row input:focus-visible+label{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:6px}
+.star-row label:active{transform:scale(.92)}
+.optional{font-weight:400;color:var(--muted)}
+.navlinks>a{white-space:nowrap}
+@media(max-width:1180px){.navlinks{gap:18px}.navlinks>a:not(.btn){font-size:14px}.nav .btn.small{padding:8px 14px}}
 @media(max-width:980px){
   .pkgs{grid-template-columns:1fr;max-width:560px}
   .hero-grid,.about,.faq-grid,.contact{grid-template-columns:1fr}
+  .reviews{grid-template-columns:1fr 1fr}
   .hero-grid{gap:44px}.about,.faq-grid{gap:32px}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .principles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -229,7 +261,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   .hero{padding:72px 0 64px}
   .lead{font-size:17px}
   section{padding:68px 0}
-  .services,.principles,.steps,.row{grid-template-columns:1fr}
+  .services,.principles,.steps,.row,.reviews{grid-template-columns:1fr}
   .contact{padding:26px;gap:32px}
   .fact{grid-template-columns:1fr;gap:4px}
   .actions .btn{flex:1 1 200px}
@@ -244,6 +276,8 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#12141a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="#d9b461" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
 </svg>
@@ -263,6 +297,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       <a href="#approach">Approach</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a href="/portal/">Client login</a>
       <a class="btn primary small" href="#contact">Request a Quote</a>
@@ -449,7 +484,68 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   </div>
 </section>
 
-<section id="faq">
+<section id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div class="section-head">
+        <span class="eyebrow">Reviews</span>
+        <h2>What clients say.</h2>
+        <p class="sub">Honest feedback from people we've worked with. Every review is from a real person and is checked before it's published.</p>
+      </div>
+      <div style="display:grid;gap:14px;justify-items:start">
+        <div class="rating-sum" id="rating-sum" hidden></div>
+        <button class="btn" type="button" id="review-open">Leave a review</button>
+      </div>
+    </div>
+    <div class="reviews" id="review-list" aria-live="polite"></div>
+    <div class="reviews-empty" id="reviews-empty" hidden>
+      <p>No reviews yet. Worked with us? We'd love to hear how it went.</p>
+      <button class="btn primary small" type="button" data-review-open>Be the first to leave a review</button>
+    </div>
+    <div class="reviews-more" id="reviews-more" hidden><button class="btn small" type="button" id="reviews-more-btn">Show more reviews</button></div>
+  </div>
+</section>
+
+<dialog id="review-dlg" aria-labelledby="review-title">
+  <div class="dlg-head"><h2 id="review-title">Leave a review</h2><button class="x-btn" type="button" id="review-close" aria-label="Close">&times;</button></div>
+  <form class="dlg-body" id="review-form" novalidate>
+    <fieldset class="star-input">
+      <legend>Your rating</legend>
+      <div class="star-row">
+        <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars: Excellent"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="hp">5 stars</span></label>
+        <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars: Good"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="hp">4 stars</span></label>
+        <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars: Okay"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="hp">3 stars</span></label>
+        <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars: Poor"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="hp">2 stars</span></label>
+        <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star: Bad"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="hp">1 star</span></label>
+      </div>
+    </fieldset>
+    <div class="field"><label for="review-body">Your review</label><textarea id="review-body" name="body" required minlength="20" maxlength="1200" placeholder="What did we work on, and how did it go?"></textarea></div>
+    <div class="row">
+      <div class="field"><label for="review-name">Name to show</label><input id="review-name" name="name" autocomplete="name" placeholder="e.g. Jane S." required maxlength="80"></div>
+      <div class="field"><label for="review-role">Business or role <span class="optional">(optional)</span></label><input id="review-role" name="role" autocomplete="organization-title" placeholder="e.g. Owner, Smith Bakery" maxlength="80"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="review-email">Email address</label><input id="review-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+      <div class="field"><label for="review-service">Service <span class="optional">(optional)</span></label>
+        <select id="review-service" name="service">
+          <option value="">Choose one</option>
+          <option>Web Design &amp; Development</option>
+          <option>Cybersecurity Solutions</option>
+          <option>IT Support &amp; Troubleshooting</option>
+          <option>Presentations &amp; Documents</option>
+          <option>Excel &amp; Data Solutions</option>
+          <option value="Tailored Digital Project">Custom Project</option>
+        </select>
+      </div>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="review-website">Leave this field blank</label><input id="review-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="fine">Your email is never shown. Use the one you worked with us under and your review gets a "Verified client" badge. Reviews appear once approved.</p>
+    <p class="status error" id="review-status" role="alert"></p>
+    <button class="btn primary" type="submit" id="review-submit">Submit review</button>
+  </form>
+</dialog>
+
+<section id="faq" style="border-top:1px solid var(--line)">
   <div class="wrap faq-grid">
     <div class="section-head">
       <span class="eyebrow">FAQ</span>
@@ -527,7 +623,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       </div>
       <div>
         <h4>Company</h4>
-        <ul><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#approach">Approach</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#approach">Approach</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div>
         <h4>Contact</h4>
@@ -705,6 +801,67 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
     history.replaceState(null, '', location.pathname + location.hash);
   }
   $('#banner-close').addEventListener('click', () => $('#checkout-banner').hidden = true);
+
+  // ===== Reviews =====
+  const STAR = '<svg aria-hidden="true"><use href="#i-star"/></svg>';
+  const starsHtml = (n, label) => `<span class="stars" role="img" aria-label="${label || n + ' out of 5 stars'}">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= Math.round(n) ? '' : 'off'}">${STAR}</span>`).join('')}</span>`;
+  const fmtMonth = ms => new Date(ms).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  const SHOW = 6;
+  let reviews = [], shown = SHOW;
+
+  function renderReviews() {
+    const list = $('#review-list');
+    list.innerHTML = reviews.slice(0, shown).map(r => `
+      <figure class="review">
+        ${starsHtml(r.rating)}
+        <blockquote>${esc(r.body)}</blockquote>
+        <figcaption><b>${esc(r.name)}</b>${r.role ? `<span>${esc(r.role)}</span>` : ''}
+          <span>${r.verified ? '<span class="badge"><svg aria-hidden="true"><use href="#i-verified"/></svg>Verified client</span> · ' : ''}${r.service ? esc(r.service) + ' · ' : ''}${fmtMonth(r.at)}</span></figcaption>
+      </figure>`).join('');
+    list.hidden = !reviews.length;
+    $('#reviews-empty').hidden = reviews.length > 0;
+    $('#reviews-more').hidden = reviews.length <= shown;
+  }
+  function loadReviews() {
+    fetch('/api/reviews').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+      reviews = d.reviews || [];
+      if (d.count) {
+        $('#rating-sum').innerHTML = `<strong>${d.average.toFixed(1)}</strong><span>${starsHtml(d.average, 'Average rating ' + d.average.toFixed(1) + ' out of 5')}<br>from ${d.count} review${d.count === 1 ? '' : 's'}</span>`;
+        $('#rating-sum').hidden = false;
+      }
+      renderReviews();
+    }).catch(() => { reviews = []; renderReviews(); });
+  }
+  loadReviews();
+  $('#reviews-more-btn').addEventListener('click', () => { shown += SHOW; renderReviews(); });
+
+  const rDlg = $('#review-dlg'), rForm = $('#review-form'), rStatus = $('#review-status'), rSubmit = $('#review-submit');
+  const openReview = () => { rStatus.textContent = ''; rDlg.showModal(); };
+  $('#review-open').addEventListener('click', openReview);
+  document.querySelectorAll('[data-review-open]').forEach(b => b.addEventListener('click', openReview));
+  $('#review-close').addEventListener('click', () => rDlg.close());
+  rDlg.addEventListener('click', e => { if (e.target === rDlg) rDlg.close(); });
+  rForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    rStatus.classList.add('error'); rStatus.textContent = '';
+    const data = Object.fromEntries(new FormData(rForm));
+    if (!data.rating) { rStatus.textContent = 'Please choose a star rating.'; $('#star5').focus(); return; }
+    if (!rForm.checkValidity()) { rForm.reportValidity(); return; }
+    rSubmit.disabled = true; rSubmit.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      let out = {}; try { out = await res.json(); } catch {}
+      if (!res.ok) throw new Error(out.error || 'Your review could not be sent.');
+      rForm.reset();
+      rStatus.classList.remove('error');
+      rStatus.textContent = "Thank you! Your review has been received and will appear once it's approved.";
+      setTimeout(() => rDlg.close(), 2600);
+    } catch (err) {
+      rStatus.textContent = err.message || 'Something went wrong. Please try again.';
+    } finally {
+      rSubmit.disabled = false; rSubmit.textContent = 'Submit review';
+    }
+  });
 
   fetch('/catalog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject())
     .then(c => { catalog = c; renderPackages(); if (location.hash === '#packages') $('#packages').scrollIntoView(); })
