@@ -135,4 +135,30 @@ The homepage has a **Reviews** section. Anyone can leave a star rating and a sho
   submit only a few reviews per day.
 - Reviews are stored in the same D1 database (`DB`); the table is created automatically. If `DB` isn't set up,
   the section simply shows "No reviews yet".
+- **Featured review:** on a published review, click **★ Feature at the top** to show it as a large spotlight
+  quote above the others. Only one review is featured at a time.
 - Only publish genuine reviews from real clients; edited or invented reviews can break FTC and platform rules.
+
+### Google, Trustpilot and Clutch links, and client stories
+
+Edit `showcase.json`:
+
+- `links`: paste your review page links (must start with `https://`). Each one adds a button under the reviews.
+  The Google link is also offered to visitors right after they submit a review. Leave a link as `""` to hide it.
+- `stories`: client stories (case studies). The block appears once there is at least one. Example entry:
+
+```json
+{
+  "client": "Kline Fitness",
+  "industry": "Gym, Boston",
+  "service": "Web Design",
+  "challenge": "What problem the client had.",
+  "solution": "What you did for them.",
+  "result": "The outcome, ideally with a number.",
+  "quote": "A sentence from the client (optional).",
+  "person": "Dana K., Founder (optional)",
+  "url": "https://their-site.com (optional)"
+}
+```
+
+`client` and `result` are required. Only add real projects, with the client's permission.

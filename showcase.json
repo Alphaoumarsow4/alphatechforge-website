@@ -1,0 +1,9 @@
+{
+  "_help": "Links and client stories for the Reviews section. Leave a link empty (\"\") to hide its button. Add real client stories only, with the client's permission. See README > Reviews.",
+  "links": {
+    "google": "",
+    "trustpilot": "",
+    "clutch": ""
+  },
+  "stories": []
+}

@@ -15,6 +15,7 @@ export const publicReview = r => ({
   rating: r.rating,
   body: r.body,
   verified: Boolean(r.verified),
+  featured: Boolean(r.featured),
   at: r.approved_at || r.created_at
 });
 
@@ -24,7 +25,7 @@ export const onRequestGet = async ({ env }) => {
   try {
     const db = await getDb(env);
     const { results } = await db
-      .prepare("SELECT * FROM reviews WHERE status = 'approved' ORDER BY approved_at DESC LIMIT 60")
+      .prepare("SELECT * FROM reviews WHERE status = 'approved' ORDER BY featured DESC, approved_at DESC LIMIT 60")
       .all();
     const stats = await db
       .prepare("SELECT COUNT(*) AS n, AVG(rating) AS avg FROM reviews WHERE status = 'approved'")

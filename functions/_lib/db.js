@@ -37,6 +37,7 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS reviews (
      id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, role TEXT, service TEXT,
      rating INTEGER NOT NULL, body TEXT NOT NULL, status TEXT NOT NULL, verified INTEGER NOT NULL DEFAULT 0,
+     featured INTEGER NOT NULL DEFAULT 0,
      ip_hash TEXT, created_at INTEGER NOT NULL, approved_at INTEGER)`,
   `CREATE INDEX IF NOT EXISTS idx_reviews_status ON reviews (status, approved_at)`
 ];
@@ -47,6 +48,10 @@ export async function getDb(env) {
   if (!env.DB) throw new HttpError(503, "The client portal isn't set up yet.");
   if (!schemaReady) {
     await env.DB.batch(SCHEMA.map(sql => env.DB.prepare(sql)));
+    // Columns added after a table was first created (fails harmlessly if the column already exists).
+    for (const sql of ["ALTER TABLE reviews ADD COLUMN featured INTEGER NOT NULL DEFAULT 0"]) {
+      try { await env.DB.prepare(sql).run(); } catch {}
+    }
     schemaReady = true;
   }
   return env.DB;

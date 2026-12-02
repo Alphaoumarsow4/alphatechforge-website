@@ -238,12 +238,34 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 .star-row input:focus-visible+label{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:6px}
 .star-row label:active{transform:scale(.92)}
 .optional{font-weight:400;color:var(--muted)}
+.spotlight{position:relative;display:grid;grid-template-columns:auto 1fr;gap:8px 34px;align-items:start;margin:0 0 24px;padding:44px 48px;border:1px solid #5b4e33;border-radius:18px;background:linear-gradient(135deg,#1a1f2a,#121721 60%);box-shadow:var(--shadow)}
+.spotlight .qmark{font:700 110px/0.8 Georgia,"Times New Roman",serif;color:var(--gold);opacity:.9;margin-top:6px}
+.spotlight blockquote{margin:14px 0 22px;font-size:clamp(19px,2.1vw,25px);line-height:1.5;letter-spacing:-.01em;color:var(--text);white-space:pre-line;overflow-wrap:anywhere}
+.spotlight figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15px;color:var(--muted)}
+.spotlight figcaption b{color:var(--text);font-weight:600}
+.find-us{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;color:var(--muted);font-size:14px}
+.find-us .btn svg{width:14px;height:14px}
+.stories-head{margin:72px 0 28px;max-width:720px}
+.stories-head h3{font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;margin:10px 0 8px}
+.stories{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.story{display:flex;flex-direction:column;gap:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.story-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.story-top h4{margin:0;font-size:20px;letter-spacing:-.01em}
+.story-top span{color:var(--muted);font-size:13.5px}
+.story .tag{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-dim);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.story dl{display:grid;gap:12px;margin:0}
+.story dt{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+.story dd{margin:3px 0 0;color:#cdd1d8;font-size:15px}
+.story .result dd{color:var(--text);font-weight:600}
+.story blockquote{margin:auto 0 0;padding:16px 0 0;border-top:1px solid var(--line);color:#d8dbe0;font-style:italic}
+.story blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:13.5px;color:var(--muted)}
 .navlinks>a{white-space:nowrap}
 @media(max-width:1180px){.navlinks{gap:18px}.navlinks>a:not(.btn){font-size:14px}.nav .btn.small{padding:8px 14px}}
 @media(max-width:980px){
   .pkgs{grid-template-columns:1fr;max-width:560px}
   .hero-grid,.about,.faq-grid,.contact{grid-template-columns:1fr}
   .reviews{grid-template-columns:1fr 1fr}
+  .stories{grid-template-columns:1fr}
   .hero-grid{gap:44px}.about,.faq-grid{gap:32px}
   .services{grid-template-columns:repeat(2,minmax(0,1fr))}
   .principles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -262,6 +284,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   .lead{font-size:17px}
   section{padding:68px 0}
   .services,.principles,.steps,.row,.reviews{grid-template-columns:1fr}
+  .spotlight{grid-template-columns:1fr;padding:30px 24px}.spotlight .qmark{font-size:80px;margin:0}
   .contact{padding:26px;gap:32px}
   .fact{grid-template-columns:1fr;gap:4px}
   .actions .btn{flex:1 1 200px}
@@ -497,12 +520,22 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <button class="btn" type="button" id="review-open">Leave a review</button>
       </div>
     </div>
+    <figure class="spotlight" id="spotlight" hidden></figure>
     <div class="reviews" id="review-list" aria-live="polite"></div>
     <div class="reviews-empty" id="reviews-empty" hidden>
       <p>No reviews yet. Worked with us? We'd love to hear how it went.</p>
       <button class="btn primary small" type="button" data-review-open>Be the first to leave a review</button>
     </div>
     <div class="reviews-more" id="reviews-more" hidden><button class="btn small" type="button" id="reviews-more-btn">Show more reviews</button></div>
+    <div class="find-us" id="find-us" hidden></div>
+    <div id="stories-wrap" hidden>
+      <div class="stories-head">
+        <span class="eyebrow">Client stories</span>
+        <h3>The problem, what we did, and the result.</h3>
+        <p class="sub">A closer look at real projects, shared with our clients' permission.</p>
+      </div>
+      <div class="stories" id="stories"></div>
+    </div>
   </div>
 </section>
 
@@ -810,17 +843,23 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   let reviews = [], shown = SHOW;
 
   function renderReviews() {
+    const top = reviews.find(r => r.featured), rest = reviews.filter(r => r !== top);
+    const sp = $('#spotlight');
+    sp.hidden = !top;
+    if (top) sp.innerHTML = `<span class="qmark" aria-hidden="true">&ldquo;</span><div>${starsHtml(top.rating)}
+      <blockquote>${esc(top.body)}</blockquote>
+      <figcaption><b>${esc(top.name)}</b>${top.role ? `<span>${esc(top.role)}</span>` : ''}${top.verified ? '<span class="badge"><svg aria-hidden="true"><use href="#i-verified"/></svg>Verified client</span>' : ''}</figcaption></div>`;
     const list = $('#review-list');
-    list.innerHTML = reviews.slice(0, shown).map(r => `
+    list.innerHTML = rest.slice(0, shown).map(r => `
       <figure class="review">
         ${starsHtml(r.rating)}
         <blockquote>${esc(r.body)}</blockquote>
         <figcaption><b>${esc(r.name)}</b>${r.role ? `<span>${esc(r.role)}</span>` : ''}
           <span>${r.verified ? '<span class="badge"><svg aria-hidden="true"><use href="#i-verified"/></svg>Verified client</span> · ' : ''}${r.service ? esc(r.service) + ' · ' : ''}${fmtMonth(r.at)}</span></figcaption>
       </figure>`).join('');
-    list.hidden = !reviews.length;
+    list.hidden = !rest.length;
     $('#reviews-empty').hidden = reviews.length > 0;
-    $('#reviews-more').hidden = reviews.length <= shown;
+    $('#reviews-more').hidden = rest.length <= shown;
   }
   function loadReviews() {
     fetch('/api/reviews').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
@@ -833,6 +872,33 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
     }).catch(() => { reviews = []; renderReviews(); });
   }
   loadReviews();
+
+  // Review-site links and client stories (edit /showcase.json)
+  const EXT = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SITES = { google: 'Google', trustpilot: 'Trustpilot', clutch: 'Clutch' };
+  const safeUrl = u => /^https:\/\/[^\s"'<>]+$/i.test(u || '') ? u : '';
+  let googleUrl = '';
+  fetch('/showcase.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject()).then(sc => {
+    const links = Object.entries(SITES).map(([k, label]) => [label, safeUrl(sc.links?.[k])]).filter(([, u]) => u);
+    googleUrl = safeUrl(sc.links?.google);
+    if (links.length) {
+      $('#find-us').innerHTML = '<span>Read more reviews or leave one on:</span>' + links.map(([label, u]) =>
+        `<a class="btn small" href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} ${EXT}</a>`).join('');
+      $('#find-us').hidden = false;
+    }
+    const stories = (sc.stories || []).filter(x => x && x.client && x.result);
+    if (stories.length) {
+      const row = (cls, t, v) => v ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(v)}</dd></div>` : '';
+      $('#stories').innerHTML = stories.map(x => `
+        <article class="story">
+          <div class="story-top"><div><h4>${esc(x.client)}</h4>${x.industry ? `<span>${esc(x.industry)}</span>` : ''}</div>${x.service ? `<span class="tag">${esc(x.service)}</span>` : ''}</div>
+          <dl>${row('', 'The challenge', x.challenge)}${row('', 'What we did', x.solution)}${row('result', 'The result', x.result)}</dl>
+          ${x.quote ? `<blockquote>&ldquo;${esc(x.quote)}&rdquo;${x.person ? `<cite>${esc(x.person)}</cite>` : ''}</blockquote>` : ''}
+          ${safeUrl(x.url) ? `<a class="text-link" href="${esc(x.url)}" target="_blank" rel="noopener">See the project ${EXT}</a>` : ''}
+        </article>`).join('');
+      $('#stories-wrap').hidden = false;
+    }
+  }).catch(() => {});
   $('#reviews-more-btn').addEventListener('click', () => { shown += SHOW; renderReviews(); });
 
   const rDlg = $('#review-dlg'), rForm = $('#review-form'), rStatus = $('#review-status'), rSubmit = $('#review-submit');
@@ -854,8 +920,12 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       if (!res.ok) throw new Error(out.error || 'Your review could not be sent.');
       rForm.reset();
       rStatus.classList.remove('error');
-      rStatus.textContent = "Thank you! Your review has been received and will appear once it's approved.";
-      setTimeout(() => rDlg.close(), 2600);
+      if (googleUrl) {
+        rStatus.innerHTML = `Thank you! Your review will appear once it's approved. It would help us a lot if you also shared it on <a class="email" href="${esc(googleUrl)}" target="_blank" rel="noopener">Google</a>.`;
+      } else {
+        rStatus.textContent = "Thank you! Your review has been received and will appear once it's approved.";
+        setTimeout(() => rDlg.close(), 2600);
+      }
     } catch (err) {
       rStatus.textContent = err.message || 'Something went wrong. Please try again.';
     } finally {

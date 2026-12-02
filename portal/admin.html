@@ -187,14 +187,14 @@
   let reviews = [], revFilter = "pending";
   const revStars = n => `<span class="rev-stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}<span class="off">${"★".repeat(5 - n)}</span></span>`;
   function revCard(r) {
-    const pill = r.status === "approved" ? '<span class="pill ok">Published</span>' : r.status === "hidden" ? '<span class="pill mute">Hidden</span>' : '<span class="pill warn">Waiting</span>';
+    const pill = (r.featured ? '<span class="pill gold">★ Featured</span> ' : "") + (r.status === "approved" ? '<span class="pill ok">Published</span>' : r.status === "hidden" ? '<span class="pill mute">Hidden</span>' : '<span class="pill warn">Waiting</span>');
     const btn = (to, label, cls = "") => `<button class="btn small ${cls}" type="button" data-rev="${esc(r.id)}" data-to="${to}">${label}</button>`;
     return `<article class="rev">
       <div class="rev-head"><div>${revStars(r.rating)}
         <div class="client-line"><b style="color:var(--text)">${esc(r.name)}</b>${r.role ? " · " + esc(r.role) : ""} · <a href="mailto:${esc(r.email)}">${esc(r.email)}</a></div>
-        <div class="client-line">${r.verified ? '<span style="color:var(--ok)">✓ Verified client</span> · ' : "Not matched to a client project · "}${r.service ? esc(r.service) + " · " : ""}Sent ${fmtDate(r.createdAt)}</div></div>${pill}</div>
+        <div class="client-line">${r.verified ? '<span style="color:var(--ok)">✓ Verified client</span> · ' : "Not matched to a client project · "}${r.service ? esc(r.service) + " · " : ""}Sent ${fmtDate(r.createdAt)}</div></div><span style="display:flex;gap:6px;flex-wrap:wrap">${pill}</span></div>
       <p class="rev-body">${esc(r.body)}</p>
-      <div class="rev-actions">${r.status !== "approved" ? btn("approved", "✓ Publish", "primary") : ""}${r.status !== "hidden" ? btn("hidden", r.status === "approved" ? "Unpublish" : "Hide") : ""}${btn("delete", "Delete", "danger")}</div>
+      <div class="rev-actions">${r.status !== "approved" ? btn("approved", "✓ Publish", "primary") : ""}${r.status === "approved" ? btn(r.featured ? "unfeature" : "feature", r.featured ? "Remove from spotlight" : "★ Feature at the top") : ""}${r.status !== "hidden" ? btn("hidden", r.status === "approved" ? "Unpublish" : "Hide") : ""}${btn("delete", "Delete", "danger")}</div>
     </article>`;
   }
   function renderReviews() {
@@ -222,8 +222,11 @@
     if (to === "delete" && !confirm(`Delete ${r.name}'s review for good?`)) return;
     b.disabled = true;
     try {
-      await api(`/api/admin/reviews/${encodeURIComponent(r.id)}`, to === "delete" ? { method: "DELETE" } : { method: "PATCH", body: { status: to } });
-      toast(to === "approved" ? "Review published on the website" : to === "hidden" ? "Review hidden" : "Review deleted");
+      const req = to === "delete" ? { method: "DELETE" }
+        : to === "feature" || to === "unfeature" ? { method: "PATCH", body: { featured: to === "feature" } }
+        : { method: "PATCH", body: { status: to } };
+      await api(`/api/admin/reviews/${encodeURIComponent(r.id)}`, req);
+      toast({ approved: "Review published on the website", hidden: "Review hidden", feature: "Now featured at the top of your reviews", unfeature: "Removed from the spotlight", delete: "Review deleted" }[to]);
       await loadReviews();
     } catch (x) { toast(x.message, true); b.disabled = false; }
   });
