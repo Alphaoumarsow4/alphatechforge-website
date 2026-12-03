@@ -184,6 +184,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px;color:var(--muted);f
 .terms-line{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:0}
 .terms-line b{color:var(--text);font-weight:600}
 .pkg .btn{margin-top:auto;width:100%}
+/* Site-wide card hover: gold border, slight lift. Cards with data-card are fully clickable. */
+.principle,.review,.story,.fact,.step:before,.step h3,.faq summary{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease,background .22s ease,color .22s ease,width .3s ease}
+@media (hover:hover){
+  .card:hover,.principle:hover,.review:hover,.story:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 22px 44px -20px #000e,0 0 0 1px var(--gold-dim)}
+  .card:hover h3,.principle:hover h3,.story:hover h4{color:var(--gold-2)}
+  .step:hover:before{width:100%}
+  .step:hover h3{color:var(--gold-2)}
+  .fact:hover{background:#171b22}
+  .faq summary:hover{color:var(--gold-2)}
+  [data-card]{cursor:pointer}
+}
+@media (prefers-reduced-motion:reduce){.card,.principle,.review,.story{transition:none!important}.card:hover,.principle:hover,.review:hover,.story:hover{transform:none}}
 /* Package hover: the card under the mouse (or keyboard focus) takes the gold highlight */
 .pkg{transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
 .pkg .btn{transition:background .22s ease,border-color .22s ease,color .22s ease}
@@ -373,51 +385,51 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       <p class="sub">From a new website to a security review or a reporting dashboard, each project is scoped to your goals and delivered to a professional standard.</p>
     </div>
     <div class="services">
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
         <h3>Web Design &amp; Development</h3>
         <p>Fast, responsive websites that present your business clearly and convert visitors into enquiries.</p>
         <ul><li>Business sites &amp; landing pages</li><li>Portfolios and small storefronts</li><li>Hand-coded, no page-builder lock-in</li></ul>
         <!--ssr:web-from--><span class="from" id="web-from">Packages from $499</span><!--/ssr:web-from-->
         <div class="card-links">
-          <a class="text-link" href="#packages">See packages <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="text-link" href="#packages" data-primary>See packages <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="text-link service-quote" data-service="Web Design & Development" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Cybersecurity Solutions</h3>
         <p>Clear, actionable security guidance that helps you reduce risk and meet your obligations.</p>
         <ul><li>Policies &amp; security documentation</li><li>Basic risk reviews</li><li>Staff awareness materials</li></ul>
-        <button class="text-link service-quote" data-service="Cybersecurity Solutions" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Cybersecurity Solutions" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8 2.5-2.5Z"/></svg></div>
         <h3>IT Support &amp; Troubleshooting</h3>
         <p>Responsive help that resolves technical issues and keeps your systems running smoothly.</p>
         <ul><li>Remote troubleshooting</li><li>Software &amp; device setup</li><li>Basic network configuration</li></ul>
-        <button class="text-link service-quote" data-service="IT Support & Troubleshooting" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="IT Support & Troubleshooting" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
         <h3>Presentations &amp; Documents</h3>
         <p>Polished, well-structured materials that communicate your ideas with confidence.</p>
         <ul><li>Pitch and slide decks</li><li>Business reports</li><li>Technical writing &amp; guides</li></ul>
-        <button class="text-link service-quote" data-service="Presentations & Documents" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Presentations & Documents" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
         <h3>Excel &amp; Data Solutions</h3>
         <p>Organised, reliable data and reporting tools that make decisions easier.</p>
         <ul><li>Spreadsheet builds &amp; cleanup</li><li>Automated reports</li><li>Clear, usable dashboards</li></ul>
-        <button class="text-link service-quote" data-service="Excel & Data Solutions" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Excel & Data Solutions" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
-      <article class="card">
+      <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div>
         <h3>Custom Projects</h3>
         <p>Have a need that spans several areas? We'll help you define it and propose a realistic plan.</p>
         <ul><li>Multi-part digital projects</li><li>Process improvements</li><li>Scoped to your budget</li></ul>
-        <button class="text-link service-quote" data-service="Tailored Digital Project" type="button">Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Tailored Digital Project" type="button" data-primary>Discuss your project <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
     </div>
   </div>
@@ -432,29 +444,29 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
     </div>
     <div class="banner" id="checkout-banner" role="status" hidden><p id="checkout-banner-text"></p><button type="button" id="banner-close" aria-label="Dismiss">&times;</button></div>
     <div class="pkgs" id="pkgs"><!--ssr:packages-->
-      <article class="pkg">
+      <article class="pkg" data-card>
         
         <div><h3>Starter</h3><p class="for">A single landing page to get you online fast.</p></div>
         <div class="amount"><strong>$499</strong><small>one-time</small></div>
         <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>1-page custom website</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Responsive on every device</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Contact form &amp; social links</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Basic SEO setup</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 48 hours</b></span></li></ul>
         <p class="terms-line"><b>Paid in full</b> at booking</p>
-        <button class="btn" type="button" data-book="starter">Book Starter</button>
+        <button class="btn" type="button" data-book="starter" data-primary>Book Starter</button>
       </article>
-      <article class="pkg featured">
+      <article class="pkg featured" data-card>
         <span class="pkg-badge">Most popular</span>
         <div><h3>Business</h3><p class="for">A complete multi-page site for a growing business.</p></div>
         <div class="amount"><strong>$1,299</strong><small>one-time</small></div>
         <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Up to 5 custom pages</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Everything in Starter</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Speed optimisation</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Hosting &amp; domain setup help</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 5 days</b></span></li></ul>
         <p class="terms-line"><b>50% at booking</b> · 50% before launch</p>
-        <button class="btn primary" type="button" data-book="business">Book Business</button>
+        <button class="btn primary" type="button" data-book="business" data-primary>Book Business</button>
       </article>
-      <article class="pkg">
+      <article class="pkg" data-card>
         
         <div><h3>Premium</h3><p class="for">For selling online or adding advanced features.</p></div>
         <div class="amount"><strong>$2,499</strong><small>one-time</small></div>
         <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Up to 10 pages</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Everything in Business</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Small storefront &amp; online payments</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Priority support</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 8–10 days</b></span></li></ul>
         <p class="terms-line"><b>40% at booking</b> · 30% on design approval · 30% before launch</p>
-        <button class="btn" type="button" data-book="premium">Book Premium</button>
+        <button class="btn" type="button" data-book="premium" data-primary>Book Premium</button>
       </article><!--/ssr:packages--></div>
     <p class="pkg-note">Prices in USD. Payments are processed securely by Stripe. By booking you agree to our <a class="email" href="/terms.html">Terms of Service</a>.</p>
   </div>
@@ -516,10 +528,10 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       <h2>A straightforward path from idea to delivery.</h2>
     </div>
     <div class="steps">
-      <div class="step"><h3>Consultation</h3><p>We discuss your goals, requirements, timeline and budget.</p></div>
-      <div class="step"><h3>Proposal</h3><p>You receive a written scope and estimate to review and approve.</p></div>
-      <div class="step"><h3>Build &amp; review</h3><p>We deliver the work with regular updates and agreed rounds of revisions.</p></div>
-      <div class="step"><h3>Handover</h3><p>Final deliverables, access and documentation are handed over to you.</p></div>
+      <div class="step" data-card data-href="#contact"><h3>Consultation</h3><p>We discuss your goals, requirements, timeline and budget.</p></div>
+      <div class="step" data-card data-href="#contact"><h3>Proposal</h3><p>You receive a written scope and estimate to review and approve.</p></div>
+      <div class="step" data-card data-href="#contact"><h3>Build &amp; review</h3><p>We deliver the work with regular updates and agreed rounds of revisions.</p></div>
+      <div class="step" data-card data-href="#contact"><h3>Handover</h3><p>Final deliverables, access and documentation are handed over to you.</p></div>
     </div>
   </div>
 </section>
@@ -774,6 +786,17 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 
   $('#year').textContent = new Date().getFullYear();
 
+  // ===== Clickable cards: a click anywhere on a [data-card] triggers its main action =====
+  document.addEventListener('click', e => {
+    const card = e.target.closest('[data-card]');
+    if (!card || e.target.closest('a, button, input, select, textarea, label, summary')) return;
+    if (String(getSelection()).trim()) return; // let people select text without triggering
+    const primary = card.querySelector('[data-primary]');
+    if (primary) { primary.click(); return; }
+    const target = card.dataset.href && document.querySelector(card.dataset.href);
+    if (target) { history.replaceState(null, '', card.dataset.href); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
+
   // ===== Website packages & booking (prices come from /catalog.json) =====
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = cents => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 });
@@ -796,13 +819,13 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 
   function renderPackages() {
     $('#pkgs').innerHTML = catalog.packages.map(p => `
-      <article class="pkg${p.featured ? ' featured' : ''}">
+      <article class="pkg${p.featured ? ' featured' : ''}" data-card>
         ${p.featured ? '<span class="pkg-badge">Most popular</span>' : ''}
         <div><h3>${esc(p.name)}</h3><p class="for">${esc(p.blurb)}</p></div>
         <div class="amount"><strong>${money(p.price * 100)}</strong><small>one-time</small></div>
         <ul>${p.features.map(f => `<li>${tickIcon}<span>${esc(f)}</span></li>`).join('')}${p.durationHours ? `<li>${tickIcon}<span><b>Delivered within ${p.deliveryLabel || fmtDuration(p.durationHours)}</b></span></li>` : ''}</ul>
         <p class="terms-line">${termsText(p)}</p>
-        <button class="btn${p.featured ? ' primary' : ''}" type="button" data-book="${esc(p.id)}">Book ${esc(p.name)}</button>
+        <button class="btn${p.featured ? ' primary' : ''}" type="button" data-book="${esc(p.id)}" data-primary>Book ${esc(p.name)}</button>
       </article>`).join('');
     const from = Math.min(...catalog.packages.map(p => p.price));
     $('#web-from').textContent = 'Packages from ' + money(from * 100); $('#web-from').hidden = false;
@@ -926,11 +949,11 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
     if (stories.length) {
       const row = (cls, t, v) => v ? `<div class="${cls}"><dt>${t}</dt><dd>${esc(v)}</dd></div>` : '';
       $('#stories').innerHTML = stories.map(x => `
-        <article class="story">
+        <article class="story"${safeUrl(x.url) ? ' data-card' : ''}>
           <div class="story-top"><div><h4>${esc(x.client)}</h4>${x.industry ? `<span>${esc(x.industry)}</span>` : ''}</div>${x.service ? `<span class="tag">${esc(x.service)}</span>` : ''}</div>
           <dl>${row('', 'The challenge', x.challenge)}${row('', 'What we did', x.solution)}${row('result', 'The result', x.result)}</dl>
           ${x.quote ? `<blockquote>&ldquo;${esc(x.quote)}&rdquo;${x.person ? `<cite>${esc(x.person)}</cite>` : ''}</blockquote>` : ''}
-          ${safeUrl(x.url) ? `<a class="text-link" href="${esc(x.url)}" target="_blank" rel="noopener">See the project ${EXT}</a>` : ''}
+          ${safeUrl(x.url) ? `<a class="text-link" href="${esc(x.url)}" target="_blank" rel="noopener" data-primary>See the project ${EXT}</a>` : ''}
         </article>`).join('');
       $('#stories-wrap').hidden = false;
     }

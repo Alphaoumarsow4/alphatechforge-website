@@ -37,7 +37,7 @@ export function packagesHtml(catalog) {
   return catalog.packages
     .map(
       p => `
-      <article class="pkg${p.featured ? " featured" : ""}">
+      <article class="pkg${p.featured ? " featured" : ""}" data-card>
         ${p.featured ? '<span class="pkg-badge">Most popular</span>' : ""}
         <div><h3>${esc(p.name)}</h3><p class="for">${esc(p.blurb)}</p></div>
         <div class="amount"><strong>${money(p.price * 100)}</strong><small>one-time</small></div>
@@ -47,7 +47,7 @@ export function packagesHtml(catalog) {
             : ""
         }</ul>
         <p class="terms-line">${termsText(p)}</p>
-        <button class="btn${p.featured ? " primary" : ""}" type="button" data-book="${esc(p.id)}">Book ${esc(p.name)}</button>
+        <button class="btn${p.featured ? " primary" : ""}" type="button" data-book="${esc(p.id)}" data-primary>Book ${esc(p.name)}</button>
       </article>`
     )
     .join("");
@@ -124,13 +124,13 @@ export function reviewsBodyHtml(data, showcase) {
       <div class="stories" id="stories">${stories
         .map(
           x => `
-        <article class="story">
+        <article class="story"${safeUrl(x.url) ? " data-card" : ""}>
           <div class="story-top"><div><h4>${esc(x.client)}</h4>${x.industry ? `<span>${esc(x.industry)}</span>` : ""}</div>${
             x.service ? `<span class="tag">${esc(x.service)}</span>` : ""
           }</div>
           <dl>${row("", "The challenge", x.challenge)}${row("", "What we did", x.solution)}${row("result", "The result", x.result)}</dl>
           ${x.quote ? `<blockquote>&ldquo;${esc(x.quote)}&rdquo;${x.person ? `<cite>${esc(x.person)}</cite>` : ""}</blockquote>` : ""}
-          ${safeUrl(x.url) ? `<a class="text-link" href="${esc(x.url)}" target="_blank" rel="noopener">See the project ${EXT}</a>` : ""}
+          ${safeUrl(x.url) ? `<a class="text-link" href="${esc(x.url)}" target="_blank" rel="noopener" data-primary>See the project ${EXT}</a>` : ""}
         </article>`
         )
         .join("")}</div>
