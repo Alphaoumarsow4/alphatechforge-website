@@ -184,6 +184,18 @@ footer{border-top:1px solid var(--line);padding:56px 0 32px;color:var(--muted);f
 .terms-line{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin:0}
 .terms-line b{color:var(--text);font-weight:600}
 .pkg .btn{margin-top:auto;width:100%}
+/* Package hover: the card under the mouse (or keyboard focus) takes the gold highlight */
+.pkg{transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+.pkg .btn{transition:background .22s ease,border-color .22s ease,color .22s ease}
+@media (hover:hover){
+  .pkgs:has(.pkg:hover) .pkg.featured:not(:hover){border-color:var(--line);background:var(--surface);box-shadow:none}
+  .pkgs:has(.pkg:hover) .pkg.featured:not(:hover) .btn.primary{background:transparent;border-color:var(--line-2);color:var(--text)}
+  .pkg:hover{border-color:var(--gold);background:linear-gradient(180deg,#1b1d1d,var(--surface));transform:translateY(-6px);box-shadow:0 22px 44px -20px #000e,0 0 0 1px var(--gold-dim)}
+  .pkg:hover .btn{background:var(--gold);border-color:var(--gold);color:#12141a}
+  .pkg:hover .btn:hover{background:var(--gold-2);border-color:var(--gold-2);color:#12141a}
+}
+.pkg:focus-within{border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.pkg,.pkg .btn{transition:none}.pkg:hover{transform:none}}
 .pkg-note{color:var(--muted);font-size:14.5px;margin:22px 0 0}
 .banner{margin-top:28px;padding:16px 18px;border-radius:12px;border:1px solid var(--gold);background:#17150f;color:var(--text);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .banner p{margin:0}
