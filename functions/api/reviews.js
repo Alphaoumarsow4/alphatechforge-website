@@ -19,9 +19,10 @@ export const publicReview = r => ({
   at: r.approved_at || r.created_at
 });
 
-export const onRequestGet = async ({ env }) => {
-  // The homepage must keep working even before the database is set up.
-  if (!env.DB) return json({ reviews: [], count: 0, average: 0 });
+// Approved reviews and their average, as shown publicly. Never throws.
+export async function loadPublicReviews(env) {
+  const empty = { reviews: [], count: 0, average: 0 };
+  if (!env.DB) return empty; // the homepage keeps working before the database is set up
   try {
     const db = await getDb(env);
     const { results } = await db
@@ -30,16 +31,19 @@ export const onRequestGet = async ({ env }) => {
     const stats = await db
       .prepare("SELECT COUNT(*) AS n, AVG(rating) AS avg FROM reviews WHERE status = 'approved'")
       .first();
-    return json(
-      { reviews: results.map(publicReview), count: stats?.n || 0, average: stats?.avg ? Math.round(stats.avg * 10) / 10 : 0 },
-      200,
-      { "Cache-Control": "public, max-age=60" }
-    );
+    return {
+      reviews: results.map(publicReview),
+      count: stats?.n || 0,
+      average: stats?.avg ? Math.round(stats.avg * 10) / 10 : 0
+    };
   } catch (err) {
     console.error("Reviews load error", err?.message);
-    return json({ reviews: [], count: 0, average: 0 });
+    return empty;
   }
-};
+}
+
+export const onRequestGet = async ({ env }) =>
+  json(await loadPublicReviews(env), 200, { "Cache-Control": "public, max-age=60" });
 
 export const onRequestPost = handle(async ({ request, env }) => {
   const data = await readJson(request, 8000);

@@ -14,7 +14,7 @@
 <meta property="og:description" content="Professional websites, security documentation, IT support and data solutions, scoped clearly and delivered with care.">
 <meta property="og:url" content="https://alphatechforge.com/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AlphaTechForge","url":"https://alphatechforge.com/","description":"Web design and development, cybersecurity documentation, IT support, presentations and Excel data solutions.","foundingDate":"2026","email":"hello@alphatechforge.com"}</script>
+<!--ssr:jsonld--><script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AlphaTechForge","url":"https://alphatechforge.com/","description":"Web design and development, cybersecurity documentation, IT support, presentations and Excel data solutions.","foundingDate":"2026","email":"hello@alphatechforge.com","sameAs":["https://www.trustpilot.com/review/alphatechforge.com"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website packages","itemListElement":[{"@type":"Offer","name":"Starter website package","description":"A single landing page to get you online fast. 1-page custom website. Responsive on every device. Contact form & social links. Basic SEO setup","price":"499","priceCurrency":"USD","url":"https://alphatechforge.com/#packages","itemOffered":{"@type":"Service","name":"Starter website","serviceType":"Web design and development"}},{"@type":"Offer","name":"Business website package","description":"A complete multi-page site for a growing business. Up to 5 custom pages. Everything in Starter. Speed optimisation. Hosting & domain setup help","price":"1299","priceCurrency":"USD","url":"https://alphatechforge.com/#packages","itemOffered":{"@type":"Service","name":"Business website","serviceType":"Web design and development"}},{"@type":"Offer","name":"Premium website package","description":"For selling online or adding advanced features. Up to 10 pages. Everything in Business. Small storefront & online payments. Priority support","price":"2499","priceCurrency":"USD","url":"https://alphatechforge.com/#packages","itemOffered":{"@type":"Service","name":"Premium website","serviceType":"Web design and development"}}]}}</script><!--/ssr:jsonld-->
 <style>
 :root{
   color-scheme:dark;
@@ -366,7 +366,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <h3>Web Design &amp; Development</h3>
         <p>Fast, responsive websites that present your business clearly and convert visitors into enquiries.</p>
         <ul><li>Business sites &amp; landing pages</li><li>Portfolios and small storefronts</li><li>Hand-coded, no page-builder lock-in</li></ul>
-        <span class="from" id="web-from" hidden></span>
+        <!--ssr:web-from--><span class="from" id="web-from">Packages from $499</span><!--/ssr:web-from-->
         <div class="card-links">
           <a class="text-link" href="#packages">See packages <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <button class="text-link service-quote" data-service="Web Design & Development" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -419,8 +419,31 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       <p class="sub">Pick a package, add any extras and pay securely to book your project. Every package is hand-coded, fully responsive and yours once it's paid for. Need something different? <a class="email" href="#contact">Request a custom quote.</a></p>
     </div>
     <div class="banner" id="checkout-banner" role="status" hidden><p id="checkout-banner-text"></p><button type="button" id="banner-close" aria-label="Dismiss">&times;</button></div>
-    <div class="pkgs" id="pkgs"><p class="sub">Loading packages…</p></div>
-    <noscript><p class="sub">Packages need JavaScript to load. You can <a class="email" href="#contact">request a quote</a> instead.</p></noscript>
+    <div class="pkgs" id="pkgs"><!--ssr:packages-->
+      <article class="pkg">
+        
+        <div><h3>Starter</h3><p class="for">A single landing page to get you online fast.</p></div>
+        <div class="amount"><strong>$499</strong><small>one-time</small></div>
+        <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>1-page custom website</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Responsive on every device</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Contact form &amp; social links</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Basic SEO setup</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 48 hours</b></span></li></ul>
+        <p class="terms-line"><b>Paid in full</b> at booking</p>
+        <button class="btn" type="button" data-book="starter">Book Starter</button>
+      </article>
+      <article class="pkg featured">
+        <span class="pkg-badge">Most popular</span>
+        <div><h3>Business</h3><p class="for">A complete multi-page site for a growing business.</p></div>
+        <div class="amount"><strong>$1,299</strong><small>one-time</small></div>
+        <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Up to 5 custom pages</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Everything in Starter</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Speed optimisation</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Hosting &amp; domain setup help</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 5 days</b></span></li></ul>
+        <p class="terms-line"><b>50% at booking</b> · 50% before launch</p>
+        <button class="btn primary" type="button" data-book="business">Book Business</button>
+      </article>
+      <article class="pkg">
+        
+        <div><h3>Premium</h3><p class="for">For selling online or adding advanced features.</p></div>
+        <div class="amount"><strong>$2,499</strong><small>one-time</small></div>
+        <ul><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Up to 10 pages</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Everything in Business</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Small storefront &amp; online payments</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span>Priority support</span></li><li><span class="tick"><svg aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Delivered within 8–10 days</b></span></li></ul>
+        <p class="terms-line"><b>40% at booking</b> · 30% on design approval · 30% before launch</p>
+        <button class="btn" type="button" data-book="premium">Book Premium</button>
+      </article><!--/ssr:packages--></div>
     <p class="pkg-note">Prices in USD. Payments are processed securely by Stripe. By booking you agree to our <a class="email" href="/terms.html">Terms of Service</a>.</p>
   </div>
 </section>
@@ -516,18 +539,18 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <p class="sub">Honest feedback from people we've worked with. Every review is from a real person and is checked before it's published.</p>
       </div>
       <div style="display:grid;gap:14px;justify-items:start">
-        <div class="rating-sum" id="rating-sum" hidden></div>
+        <!--ssr:rating--><div class="rating-sum" id="rating-sum" hidden></div><!--/ssr:rating-->
         <button class="btn" type="button" id="review-open">Leave a review</button>
       </div>
     </div>
-    <figure class="spotlight" id="spotlight" hidden></figure>
-    <div class="reviews" id="review-list" aria-live="polite"></div>
-    <div class="reviews-empty" id="reviews-empty" hidden>
+    <!--ssr:reviews--><figure class="spotlight" id="spotlight" hidden></figure>
+    <div class="reviews" id="review-list" aria-live="polite" hidden></div>
+    <div class="reviews-empty" id="reviews-empty">
       <p>No reviews yet. Worked with us? We'd love to hear how it went.</p>
       <button class="btn primary small" type="button" data-review-open>Be the first to leave a review</button>
     </div>
     <div class="reviews-more" id="reviews-more" hidden><button class="btn small" type="button" id="reviews-more-btn">Show more reviews</button></div>
-    <div class="find-us" id="find-us" hidden></div>
+    <div class="find-us" id="find-us"><span>Read more reviews or leave one on:</span><a class="btn small" href="https://www.trustpilot.com/review/alphatechforge.com" target="_blank" rel="noopener">Trustpilot <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div id="stories-wrap" hidden>
       <div class="stories-head">
         <span class="eyebrow">Client stories</span>
@@ -535,7 +558,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <p class="sub">A closer look at real projects, shared with our clients' permission.</p>
       </div>
       <div class="stories" id="stories"></div>
-    </div>
+    </div><!--/ssr:reviews-->
   </div>
 </section>
 
@@ -794,7 +817,8 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       `<div class="due"><span>Due today${parts.length > 1 ? ' (' + parts[0].percent + '%)' : ''}</span><span>${money(parts[0].amt)}</span></div>`;
   }
   document.addEventListener('click', e => {
-    const b = e.target.closest('[data-book]'); if (!b || !catalog) return;
+    const b = e.target.closest('[data-book]'); if (!b) return;
+    if (!catalog) { $('#contact').scrollIntoView({ behavior: 'smooth' }); return; }
     chosen = catalog.packages.find(p => p.id === b.dataset.book);
     $('#book-title').textContent = 'Book the ' + chosen.name + ' package';
     $('#book-status').textContent = '';
@@ -869,7 +893,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         $('#rating-sum').hidden = false;
       }
       renderReviews();
-    }).catch(() => { reviews = []; renderReviews(); });
+    }).catch(() => {}); // keep what the server already rendered
   }
   loadReviews();
 
@@ -935,7 +959,9 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 
   fetch('/catalog.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject())
     .then(c => { catalog = c; renderPackages(); if (location.hash === '#packages') $('#packages').scrollIntoView(); })
-    .catch(() => { $('#pkgs').innerHTML = '<p class="sub">Packages could not be loaded right now. Please <a class="email" href="#contact">request a quote</a> instead.</p>'; });
+    .catch(() => {
+      if (!document.querySelector('#pkgs .pkg')) $('#pkgs').innerHTML = '<p class="sub">Packages could not be loaded right now. Please <a class="email" href="#contact">request a quote</a> instead.</p>';
+    });
 })();
 </script>
 </body>

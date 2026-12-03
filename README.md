@@ -162,3 +162,16 @@ Edit `showcase.json`:
 ```
 
 `client` and `result` are required. Only add real projects, with the client's permission.
+
+## How the homepage is rendered (SEO)
+
+`functions/index.js` serves the homepage with the website packages (from `catalog.json`), published reviews
+(from the database), review-site links and client stories (from `showcase.json`) and structured data already
+in the HTML, so search engines and link previews see them without running JavaScript. The browser script then
+refreshes the same sections as before.
+
+- Editing `catalog.json`, `showcase.json` or approving a review updates the served homepage automatically.
+- `index.html` also contains a saved copy of the packages between `<!--ssr:...-->` markers. It is only a
+  fallback if the server step fails. Keep the markers in place.
+- Star ratings are not added to the structured data on purpose: Google does not show review stars for reviews
+  a business collects about itself on its own website.
