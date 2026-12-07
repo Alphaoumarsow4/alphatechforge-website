@@ -146,7 +146,7 @@ section{padding:96px 0}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
 .field textarea{min-height:140px;resize:vertical}
 .field ::placeholder{color:#7f8692}
-.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.hp,.sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .form .btn{justify-self:start}
 .fine{font-size:12.5px;color:var(--muted);margin:0}
 .status{font-size:14px;color:var(--gold-2);min-height:20px;margin:0}
@@ -156,7 +156,7 @@ section{padding:96px 0}
 footer{border-top:1px solid var(--line);padding:56px 0 32px;color:var(--muted);font-size:14px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
 .foot p{margin:14px 0 0;max-width:340px}
-.foot h4{margin:0 0 14px;color:var(--text);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.foot h2{margin:0 0 14px;color:var(--text);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .foot a:hover{color:var(--text)}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line);font-size:13px}
@@ -393,7 +393,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <!--ssr:web-from--><span class="from" id="web-from">Packages from $499</span><!--/ssr:web-from-->
         <div class="card-links">
           <a class="text-link" href="#packages" data-primary>See packages <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <button class="text-link service-quote" data-service="Web Design & Development" type="button">Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="text-link service-quote" data-service="Web Design & Development" type="button">Request a quote<span class="sr-only"> for web design</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </article>
       <article class="card" data-card>
@@ -401,28 +401,28 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <h3>Cybersecurity Solutions</h3>
         <p>Clear, actionable security guidance that helps you reduce risk and meet your obligations.</p>
         <ul><li>Policies &amp; security documentation</li><li>Basic risk reviews</li><li>Staff awareness materials</li></ul>
-        <button class="text-link service-quote" data-service="Cybersecurity Solutions" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Cybersecurity Solutions" type="button" data-primary>Request a quote<span class="sr-only"> for cybersecurity</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.8-.7-.7-2.8 2.5-2.5Z"/></svg></div>
         <h3>IT Support &amp; Troubleshooting</h3>
         <p>Responsive help that resolves technical issues and keeps your systems running smoothly.</p>
         <ul><li>Remote troubleshooting</li><li>Software &amp; device setup</li><li>Basic network configuration</li></ul>
-        <button class="text-link service-quote" data-service="IT Support & Troubleshooting" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="IT Support & Troubleshooting" type="button" data-primary>Request a quote<span class="sr-only"> for IT support</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
         <h3>Presentations &amp; Documents</h3>
         <p>Polished, well-structured materials that communicate your ideas with confidence.</p>
         <ul><li>Pitch and slide decks</li><li>Business reports</li><li>Technical writing &amp; guides</li></ul>
-        <button class="text-link service-quote" data-service="Presentations & Documents" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Presentations & Documents" type="button" data-primary>Request a quote<span class="sr-only"> for presentations and documents</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
         <h3>Excel &amp; Data Solutions</h3>
         <p>Organised, reliable data and reporting tools that make decisions easier.</p>
         <ul><li>Spreadsheet builds &amp; cleanup</li><li>Automated reports</li><li>Clear, usable dashboards</li></ul>
-        <button class="text-link service-quote" data-service="Excel & Data Solutions" type="button" data-primary>Request a quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="text-link service-quote" data-service="Excel & Data Solutions" type="button" data-primary>Request a quote<span class="sr-only"> for Excel and data work</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </article>
       <article class="card" data-card>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d9b461" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div>
@@ -702,11 +702,11 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
         <p>Professional web, security, IT and data services for small businesses and professionals.</p>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2>Company</h2>
         <ul><li><a href="#services">Services</a></li><li><a href="#packages">Packages</a></li><li><a href="#approach">Approach</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul><li><a href="#contact">Request a quote</a></li><li><a class="js-email" href="mailto:hello@alphatechforge.com?subject=Project%20inquiry%3A%20AlphaTechForge">Email us</a></li><li><a href="/terms.html">Terms of Service</a></li><li><a href="/privacy.html">Privacy Policy</a></li></ul>
       </div>
     </div>
