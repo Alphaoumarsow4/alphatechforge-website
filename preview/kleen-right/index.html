@@ -3,222 +3,308 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kleen Right Services</title>
+<title>Kleen Right Services | House and business cleaning in Dalzell, SC</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kleen Right Services cleans homes and businesses in Dalzell, Sumter and nearby. Request a free quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, trustworthy, local small-business — friendly but tidy
-   IDEA: a freshly cleaned home and storefront on a sunny Carolina morning
-   PICTURE: layered SVG scene — house + small shop, sparkles, spray bottle
-   COLOUR and TYPE: cobalt #1d3f9e dominant, white, sunny yellow #ffc93c accent; Archivo 800 + Instrument Sans
-   LAYOUT: full-bleed cobalt hero, white service band, yellow quote band, cobalt footer */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1530);--ink:light-dark(#14213d,#eef2ff);--soft:light-dark(#4a5677,#b9c3e3);--blue:light-dark(#1d3f9e,#16307a);--deep:light-dark(#132c73,#0a1847);--sun:#ffc93c;--card:light-dark(#f3f6ff,#14214a);--line:light-dark(#d9e0f5,#26356b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4vw,44px)}h3{font-size:20px;font-weight:600}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+/* Concept: the cleaner's checklist. Paper-mint page, pine ink, teal for action, lemon as the "checked" highlighter.
+   One bold moment: the clipboard in the hero ticks itself off on load. Everything else stays quiet. */
+:root{
+  --paper:#F3F8F5; --mist:#DDEBE4; --white:#FFFFFF;
+  --pine:#123B31; --soft:#4C6A61; --teal:#1C7C6B; --teal-dk:#145F52; --lemon:#F2DC4B;
+  --r-lg:28px; --r-sm:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--pine);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,58px);max-width:14ch}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
 a{color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
-.btn.sun{background:var(--sun);color:#14213d}.btn.ghost{border:2px solid #ffffffaa;color:#fff}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:var(--r-sm);font:700 16px "Bricolage Grotesque",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--teal);color:#fff;transition:background .15s}
+.btn:hover{background:var(--teal-dk)}
+.btn.line{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}
+.btn.line:hover{background:var(--pine);color:var(--paper)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.hand{font-family:Caveat,cursive;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* preview note */
+.pv{background:var(--pine);color:var(--mist);font-size:14px;text-align:center;padding:8px 16px}
+.pv b{color:var(--lemon);font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--mist)}
+.nav .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.nav nav{display:flex;gap:24px}
+.nav nav a{text-decoration:none;font-weight:500;color:var(--soft)}
+.nav nav a:hover{color:var(--pine)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+@media(max-width:820px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,7vw,96px) 0 0;position:relative}
+.hero h1{font-size:clamp(46px,8.6vw,118px);max-width:11ch}
+.hero-row>*{min-width:0}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,80px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero-copy{padding-bottom:clamp(40px,6vw,72px)}
+.hero-copy p{font-size:clamp(18px,1.6vw,20px);color:var(--soft);max-width:34em}
+.hero-copy .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.where{margin-top:28px;font-size:15px;color:var(--soft)}
+.where b{color:var(--pine);font-weight:600}
+@media(max-width:900px){.hero-row{grid-template-columns:1fr}}
+
+/* the clipboard */
+.board{position:relative;background:var(--white);border-radius:var(--r-lg);padding:54px 28px 26px;box-shadow:0 1px 0 var(--mist),0 30px 60px -30px #123b3140;transform:rotate(1.6deg);margin-bottom:-90px;z-index:2}
+.clip{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:130px;height:44px;background:var(--pine);border-radius:12px 12px 16px 16px}
+.clip::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);width:44px;height:12px;border-radius:8px;background:var(--paper)}
+.board h2{font-size:15px;font-weight:600;color:var(--soft);letter-spacing:0;max-width:none;margin-bottom:10px}
+.board ul{list-style:none;margin:0;padding:0}
+.board li{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:12px;padding:11px 0;border-bottom:1.5px dashed var(--mist);font-size:17px}
+.box{width:26px;height:26px;border:2px solid var(--pine);border-radius:7px;position:relative}
+.box svg{position:absolute;inset:-8px -6px auto auto;width:34px;height:34px;stroke:var(--teal);stroke-width:4.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.board li span{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(var(--lemon),var(--lemon)) no-repeat 0 62%/0% 42%;padding:0 2px;transition:background-size .5s ease}
+.board li.on svg{animation:tick .35s ease-out forwards}
+.board li.on span{background-size:100% 42%}
+@keyframes tick{to{stroke-dashoffset:0}}
+.stamp{position:absolute;right:18px;bottom:-26px;width:132px;height:132px;border-radius:50%;background:var(--lemon);color:var(--pine);display:grid;place-items:center;text-align:center;font-size:30px;line-height:.9;transform:rotate(-14deg) scale(0);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.stamp.on{transform:rotate(-14deg) scale(1)}
+.stamp small{display:block;font:600 11px "Bricolage Grotesque",sans-serif;letter-spacing:.02em;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.box svg{stroke-dashoffset:0}.board li span{background-size:100% 42%}.stamp{transform:rotate(-14deg) scale(1)}}
+@media(max-width:900px){.board{margin-bottom:-60px;transform:rotate(0)}}
+@media(max-width:560px){.board{padding:48px 18px 22px}.board li{font-size:15.5px;grid-template-columns:26px 1fr;gap:10px}.box{width:22px;height:22px}.stamp{width:92px;height:92px;font-size:22px;right:-4px;bottom:-40px}.stamp small{font-size:9px}}
+
+/* services: pick a clean, see the checklist */
+.svc{background:var(--white);padding-top:calc(clamp(64px,9vw,120px) + 70px)}
+.svc-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end}
+.svc-head p{color:var(--soft);font-size:18px;max-width:30em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:44px 0 0;padding:0;border-bottom:2px solid var(--mist)}
+.tabs button{font:600 16px "Bricolage Grotesque",sans-serif;color:var(--soft);background:none;border:0;padding:12px 4px;margin-right:22px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--pine);border-color:var(--teal)}
+.tabs button:hover{color:var(--pine)}
+.panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 70px;padding-top:40px}
+.panel h3{font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.02em}
+.panel .desc{color:var(--soft);margin-top:14px;max-width:28em}
+.panel .best{margin-top:22px;font-size:15px}
+.panel .best b{display:block;font-weight:600}
+.incl{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.incl li{break-inside:avoid;display:flex;gap:12px;padding:10px 0;border-bottom:1.5px dashed var(--mist)}
+.incl li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:6px;background:var(--lemon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23123B31' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(max-width:820px){.svc-head,.panel{grid-template-columns:1fr}.incl{columns:1}}
+
+/* how it works: a real sequence */
+.how .wrap>p{color:var(--soft);font-size:18px;margin-top:16px;max-width:32em}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;left:28px;right:12%;border-top:2px dashed var(--teal);opacity:.5}
+.steps li{position:relative}
+.steps .n{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-size:30px;position:relative;margin-bottom:22px}
+.steps li:last-child .n{background:var(--teal);color:#fff}
+.steps p{color:var(--soft);margin-top:8px;max-width:22em}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:32px}.steps::before{top:28px;bottom:28px;left:27px;right:auto;border-top:0;border-left:2px dashed var(--teal)}.steps li{padding-left:84px}.steps .n{position:absolute;left:0;top:-6px}}
+
+/* reviews */
+.rev{background:var(--mist)}
+.rev-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:36px 64px;margin-top:44px;align-items:start}
+.rev blockquote{margin:0}
+.rev .big p{font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:500;letter-spacing:-.015em}
+.rev .big p mark{background:linear-gradient(var(--lemon),var(--lemon)) no-repeat 0 70%/100% 38%;color:inherit}
+.rev .small p{font-size:20px;line-height:1.4}
+.rev cite{display:block;margin-top:16px;font-style:normal;font-size:15px;color:var(--soft)}
+.stars{color:var(--teal);font-size:18px;letter-spacing:2px;margin-bottom:12px}
+.rev .note{margin-top:40px;font-size:14px;color:var(--soft)}
+@media(max-width:820px){.rev-grid{grid-template-columns:1fr}}
+
+/* quote */
+.qt .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px 72px;align-items:start}
+.qt .side p{color:var(--soft);font-size:18px;margin-top:16px;max-width:26em}
+.qt .side ul{list-style:none;margin:28px 0 0;padding:0}
+.qt .side li{padding:12px 0;border-top:1.5px dashed var(--mist);display:flex;gap:12px}
+.qt .side li span.hand{color:var(--teal);font-size:24px;line-height:1}
+form{background:var(--white);border-radius:var(--r-lg);padding:clamp(22px,3.5vw,40px);display:grid;gap:16px;box-shadow:0 30px 60px -36px #123b3155}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label i{font-style:normal;font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px "Bricolage Grotesque",sans-serif;color:var(--pine);background:var(--paper);border:1.5px solid var(--mist);border-radius:var(--r-sm);padding:12px 14px;min-height:50px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px #1c7c6b33}
+textarea{min-height:100px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.chips label{display:block;font-weight:500}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:9px 16px;border-radius:var(--r-sm);border:1.5px solid var(--mist);background:var(--paper);cursor:pointer}
+.chips input:checked+span{background:var(--pine);color:var(--paper);border-color:var(--pine)}
+.chips input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+form .btn{width:100%;min-height:54px;font-size:17px}
+.err{color:#A3261C;font-size:15px;min-height:1.2em}
+.ok{display:none;text-align:center;padding:30px 8px}
+.ok .hand{font-size:44px;color:var(--teal);line-height:1}
+.ok p{color:var(--soft);margin-top:10px}
+form.done>:not(.ok){display:none}form.done .ok{display:block}
+@media(max-width:860px){.qt .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+
+footer{background:var(--pine);color:var(--mist);padding:48px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:end}
+footer b{color:#fff;font-size:20px;font-weight:800}
+footer a{color:var(--lemon)}
+footer small{opacity:.75}
 </style>
 </head>
 <body>
 
-<style>
-.pv{background:var(--sun);color:#14213d;text-align:center;font-size:14px;padding:8px 16px;font-weight:500}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
-nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-family:Archivo;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--sun);display:grid;place-items:center;color:#14213d;font-style:normal;font-size:18px}
-nav .links{display:flex;flex-wrap:wrap;gap:4px 20px}nav .links a{text-decoration:none;opacity:.9;padding:6px 0}nav .links a:hover{opacity:1;text-decoration:underline}
-</style>
-<div class="pv">Website preview made for Kleen Right Services by AlphaTechForge</div>
-<nav><div class="wrap">
-  <a class="logo" href="#top"><i>✓</i>Kleen Right Services</a>
-  <div class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#quote">Free quote</a></div>
-</div></nav>
+<div class="pv">A website preview made for <b>Kleen Right Services</b> by AlphaTechForge</div>
 
-<style>
-.hero{background:var(--blue);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(38px,5.4vw,60px)}
-.hero h1 span{color:var(--sun)}
-.hero p{font-size:18px;color:#dfe6ff;max-width:34em;margin:18px 0 26px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
-.chips li{background:#ffffff1f;border-radius:999px;padding:6px 14px;font-size:14px}
-.scene{width:100%;height:auto;display:block}
-.spark{animation:tw 2.6s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-.spark:nth-of-type(2){animation-delay:.8s}.spark:nth-of-type(3){animation-delay:1.6s}
-@keyframes tw{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
-</style>
-<header class="hero band" id="top"><div class="wrap">
-  <div>
-    <h1>Spotless homes and businesses in <span>Dalzell</span> and Sumter</h1>
-    <p>Kleen Right Services is a local, South Carolina certified small business. We handle everything from weekly house cleaning to deep cleans and commercial spaces, done carefully and right the first time.</p>
-    <div class="cta"><a class="btn sun" href="#quote">Get a free quote</a><a class="btn ghost" href="#services">See our services</a></div>
-    <ul class="chips"><li>Homes &amp; businesses</li><li>Deep cleaning</li><li>Windows inside &amp; out</li><li>Locally owned</li></ul>
-  </div>
-  <svg class="scene" viewBox="0 0 560 420" role="img" aria-label="Illustration of a clean house and shop with sparkles">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63cf"/><stop offset="1" stop-color="#2a4fb8"/></linearGradient>
-      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6ecfb"/></linearGradient>
-      <path id="sp" d="M0-14C2-4 4-2 14 0C4 2 2 4 0 14C-2 4-4 2-14 0C-4-2-2-4 0-14Z"/>
-    </defs>
-    <rect x="10" y="10" width="540" height="400" rx="34" fill="url(#sky)"/>
-    <circle cx="452" cy="86" r="46" fill="#ffc93c"/><circle cx="452" cy="86" r="66" fill="#ffc93c" opacity=".18"/>
-    <rect x="10" y="320" width="540" height="90" rx="0" fill="#16307a"/><rect x="10" y="372" width="540" height="38" fill="#132c73"/>
-    <!-- house -->
-    <polygon points="70,196 190,112 310,196" fill="#ffc93c"/><polygon points="190,112 310,196 290,196 190,126" fill="#e8ab1c"/>
-    <rect x="88" y="194" width="204" height="132" fill="url(#wall)"/><rect x="88" y="194" width="204" height="10" fill="#c9d4f2"/>
-    <rect x="166" y="250" width="48" height="76" rx="4" fill="#1d3f9e"/><circle cx="204" cy="290" r="3.5" fill="#ffc93c"/>
-    <g fill="#bfe0ff" stroke="#1d3f9e" stroke-width="5"><rect x="106" y="226" width="44" height="40" rx="3"/><rect x="230" y="226" width="44" height="40" rx="3"/></g>
-    <g stroke="#ffffff" stroke-width="4" opacity=".8" stroke-linecap="round"><line x1="114" y1="248" x2="128" y2="234"/><line x1="238" y1="248" x2="252" y2="234"/></g>
-    <!-- shop -->
-    <rect x="330" y="214" width="170" height="112" fill="url(#wall)"/>
-    <rect x="322" y="196" width="186" height="22" rx="4" fill="#ffffff"/>
-    <g><path d="M330 218h170v20c-10 10-24 10-34 0-10 10-24 10-34 0-10 10-24 10-34 0-10 10-24 10-34 0-10 10-24 10-34 0z" fill="#ffc93c"/></g>
-    <rect x="346" y="258" width="84" height="54" rx="3" fill="#bfe0ff" stroke="#1d3f9e" stroke-width="5"/>
-    <rect x="444" y="256" width="40" height="70" rx="3" fill="#1d3f9e"/>
-    <text x="415" y="212" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="13" fill="#1d3f9e">OPEN</text>
-    <!-- spray bottle -->
-    <g transform="translate(470 286)">
-      <rect x="-20" y="10" width="40" height="64" rx="10" fill="#ffffff"/><rect x="-20" y="34" width="40" height="18" fill="#ffc93c"/>
-      <rect x="-9" y="-6" width="18" height="18" fill="#c9d4f2"/><path d="M-9-6h30v-10h-30z" fill="#ffffff"/><path d="M-9 0l-10 20" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-    </g>
-    <g fill="#ffffff"><use class="spark" href="#sp" x="300" y="138"/><use class="spark" href="#sp" x="140" y="190" transform-origin="140 190"/><use class="spark" href="#sp" x="520" y="232"/></g>
-    <g fill="#ffc93c" opacity=".9"><use href="#sp" x="56" y="120" transform="translate(56 120) scale(.6) translate(-56 -120)"/></g>
-    <!-- bushes -->
-    <g fill="#2e8f6a"><circle cx="86" cy="322" r="20"/><circle cx="110" cy="318" r="16"/><circle cx="292" cy="322" r="18"/></g>
-  </svg>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Kleen Right Services, back to top">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="30" height="30" rx="9" fill="#123B31"/><path d="M10 17.5l5 4.5 9-10" fill="none" stroke="#F2DC4B" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Kleen Right
+  </a>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#how">How it works</a><a href="#reviews">Reviews</a></nav>
+  <a class="btn" href="#quote">Get a free quote</a>
 </div></header>
 
-<style>
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:32px}
-.svc article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.svc svg{width:44px;height:44px;margin-bottom:12px}
-.svc p{color:var(--soft);margin:8px 0 0}
-.lead{color:var(--soft);max-width:40em;margin:12px 0 0;font-size:17px}
-</style>
-<section class="band" id="services"><div class="wrap">
-  <h2>What we clean</h2>
-  <p class="lead">One trusted team for your house and your workplace. Tell us what you need and we'll build a cleaning plan around your schedule.</p>
-  <div class="svc" id="svc"></div>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <h1>Cleaned right the first time.</h1>
+  <div class="hero-row">
+    <div class="hero-copy">
+      <p>House and business cleaning from a local, South Carolina certified small business. Weekly cleans, deep cleans, move-outs, offices and windows, done carefully and checked before we leave.</p>
+      <div class="acts"><a class="btn" href="#quote">Get a free quote</a><a class="btn line" href="#services">What's included</a></div>
+      <p class="where"><b>Serving</b> Dalzell, Sumter and nearby communities</p>
+    </div>
+    <div class="board" aria-label="Example cleaning checklist">
+      <div class="clip" aria-hidden="true"></div>
+      <h2>Today at your place</h2>
+      <ul id="todo">
+        <li><div class="box"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 18l7 7L29 7"/></svg></div><p><span>Kitchen counters wiped and sanitized</span></p></li>
+        <li><div class="box"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 18l7 7L29 7"/></svg></div><p><span>Bathrooms scrubbed, mirrors streak-free</span></p></li>
+        <li><div class="box"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 18l7 7L29 7"/></svg></div><p><span>Floors vacuumed and mopped</span></p></li>
+        <li><div class="box"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 18l7 7L29 7"/></svg></div><p><span>Baseboards and blinds dusted</span></p></li>
+        <li><div class="box"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M7 18l7 7L29 7"/></svg></div><p><span>Trash out, beds made</span></p></li>
+      </ul>
+      <div class="stamp hand" id="stamp" aria-hidden="true"><div>Done<br>right<small>Kleen Right</small></div></div>
+    </div>
+  </div>
 </div></section>
 
-<style>
-.how{background:var(--card)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;margin-top:28px;counter-reset:s;padding:0;list-style:none}
-.steps li{counter-increment:s;padding-top:58px;position:relative}
-.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:Archivo;font-weight:800;font-size:18px}
-.steps p{color:var(--soft);margin:6px 0 0}
-</style>
-<section class="band how" id="how"><div class="wrap">
+<section class="svc sec" id="services"><div class="wrap">
+  <div class="svc-head">
+    <h2>Pick a clean, see what's included</h2>
+    <p>Every visit follows a checklist, so nothing gets skipped. Choose a service to see what we cover.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Cleaning services" id="tabs"></div>
+  <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+</div></section>
+
+<section class="how sec" id="how"><div class="wrap">
   <h2>Booking takes about a minute</h2>
+  <p>No long calls and no surprise charges on cleaning day.</p>
   <ol class="steps">
-    <li><h3>Request a quote</h3><p>Fill out the short form below with your space and the kind of cleaning you need.</p></li>
-    <li><h3>Get your price</h3><p>We'll reach out with a clear, upfront quote, with no surprises on cleaning day.</p></li>
-    <li><h3>Enjoy a clean space</h3><p>Our team shows up on time and leaves your home or business spotless.</p></li>
+    <li><div class="n hand" aria-hidden="true">1</div><h3>Tell us about your space</h3><p>Use the short form below: the kind of clean, the size of the place and how often.</p></li>
+    <li><div class="n hand" aria-hidden="true">2</div><h3>Get a clear price</h3><p>We reach out with an upfront quote and a day that works for you.</p></li>
+    <li><div class="n hand" aria-hidden="true">3</div><h3>Come home to it done</h3><p>We work through the checklist and check it before we leave.</p></li>
   </ol>
 </div></section>
 
-<style>
-.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
-.rev blockquote{margin:0;background:var(--blue);color:#fff;border-radius:18px;padding:26px;font-size:17px}
-.rev blockquote::before{content:"★★★★★";display:block;color:var(--sun);letter-spacing:3px;margin-bottom:10px}
-.rev cite{display:block;margin-top:12px;font-style:normal;font-size:14px;color:#c9d4f2}
-.note{font-size:13px;color:var(--soft);margin-top:14px}
-</style>
-<section class="band" id="reviews"><div class="wrap">
+<section class="rev sec" id="reviews"><div class="wrap">
   <h2>What customers say</h2>
-  <div class="rev">
-    <blockquote>Very professional and very friendly. They did a fantastic job on deep cleaning the house.<cite>Customer review on Thumbtack</cite></blockquote>
-    <blockquote>Windows were all excellently cleaned, both inside and out. Pleasant and professional to the max.<cite>Customer review on Thumbtack</cite></blockquote>
+  <div class="rev-grid">
+    <blockquote class="big"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Very professional and very friendly. They did a <mark>fantastic job on deep cleaning the house.</mark></p><cite>Customer review on Thumbtack</cite></blockquote>
+    <blockquote class="small"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>Windows were all excellently cleaned, both inside and out. Pleasant and professional to the max.</p><cite>Customer review on Thumbtack</cite></blockquote>
   </div>
-  <p class="note">Excerpts from your public Thumbtack reviews. On the live site we can pull in your Google reviews too.</p>
+  <p class="note">These are excerpts from your public Thumbtack reviews. The live site can show your Google reviews too.</p>
 </div></section>
 
-<style>
-.qb{background:var(--sun);color:#14213d}
-.qb .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.qb .lead{color:#3a3a2a}
-form{background:#fff;color:#14213d;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:0 18px 40px #7a5a0033}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{display:grid;gap:6px;font-weight:600;font-size:14px}
-input,select,textarea{font:16px "Instrument Sans",sans-serif;padding:12px 14px;border:1.5px solid #cfd6ea;border-radius:12px;background:#fff;color:#14213d;min-height:48px;width:100%}
-textarea{min-height:96px;resize:vertical}
-form .btn{background:var(--blue);color:#fff;width:100%}
-.ok{display:none;text-align:center;padding:24px 8px}.ok h3{font-size:24px;margin-bottom:8px}
-form.done>:not(.ok){display:none}form.done .ok{display:block}
-.err{color:#b3261e;font-size:14px;min-height:1em;margin:0}
-@media(max-width:820px){.qb .wrap{grid-template-columns:1fr}}
-@media(max-width:480px){.row{grid-template-columns:1fr}}
-</style>
-<section class="band qb" id="quote"><div class="wrap">
-  <div>
+<section class="qt sec" id="quote"><div class="wrap">
+  <div class="side">
     <h2>Get your free quote</h2>
-    <p class="lead">Tell us a little about your space. We'll get back to you quickly with a price, with no obligation.</p>
-    <p class="lead" style="margin-top:18px"><b>Serving</b> Dalzell, Sumter and nearby communities in the Midlands.</p>
+    <p>Tell us a little about your space and we'll get back to you with a price. No obligation.</p>
+    <ul>
+      <li><span class="hand" aria-hidden="true">✓</span>Homes, rentals and move-outs</li>
+      <li><span class="hand" aria-hidden="true">✓</span>Offices, churches and small businesses</li>
+      <li><span class="hand" aria-hidden="true">✓</span>One-time or on a regular schedule</li>
+    </ul>
   </div>
   <form id="qf" novalidate>
+    <fieldset class="chips"><legend>What needs cleaning?</legend>
+      <label><input type="radio" name="kind" value="Home" checked><span>My home</span></label>
+      <label><input type="radio" name="kind" value="Business"><span>My business</span></label>
+      <label><input type="radio" name="kind" value="Move-out"><span>A move-out</span></label>
+    </fieldset>
     <div class="row"><label>Your name<input id="n" autocomplete="name" required></label><label>Phone<input id="ph" type="tel" autocomplete="tel" required></label></div>
-    <label>Email<input id="em" type="email" autocomplete="email"></label>
     <div class="row">
-      <label>Type of cleaning<select id="ty"><option>House cleaning</option><option>Deep cleaning</option><option>Move-in / move-out</option><option>Office or business</option><option>Window cleaning</option><option>Something else</option></select></label>
+      <label><span>Email <i>(optional)</i></span><input id="em" type="email" autocomplete="email"></label>
       <label>How often<select id="fr"><option>One time</option><option>Weekly</option><option>Every two weeks</option><option>Monthly</option></select></label>
     </div>
-    <label>Anything we should know?<textarea id="ms" placeholder="Number of rooms, square footage, preferred days…"></textarea></label>
+    <label><span>Anything we should know? <i>(optional)</i></span><textarea id="ms" placeholder="Number of rooms, square footage, pets, best days…"></textarea></label>
     <p class="err" id="er" aria-live="polite"></p>
     <button class="btn" type="submit">Request my quote</button>
-    <div class="ok" role="status"><h3>Thanks, we got it!</h3><p>On the live site, this request goes straight to your inbox so you can reply right away.</p></div>
+    <div class="ok" role="status"><div class="hand">Got it, thanks!</div><p>On the live site, this request goes straight to your inbox so you can reply right away.</p></div>
   </form>
 </div></section>
+</main>
 
-<style>
-footer{background:var(--deep);color:#dfe6ff}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer b{color:#fff;font-family:Archivo;font-size:18px}
-footer small{opacity:.75}
-</style>
-<footer class="band"><div class="wrap">
-  <div><b>Kleen Right Services, LLC</b><br>Dalzell, South Carolina · kleenrightservices@gmail.com</div>
+<footer><div class="wrap">
+  <div><b>Kleen Right Services, LLC</b><br>Dalzell, South Carolina<br><a href="mailto:kleenrightservices@gmail.com">kleenrightservices@gmail.com</a></div>
   <small>Preview designed by AlphaTechForge</small>
 </div></footer>
 
 <script>
-{
-const ic={
- home:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><path d="M11 22l11-9 11 9v11H11z" fill="#1d3f9e"/><rect x="19" y="26" width="6" height="7" fill="#fff"/></svg>',
- deep:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><path d="M22 9c2 7 4 9 11 11-7 2-9 4-11 11-2-7-4-9-11-11 7-2 9-4 11-11z" fill="#1d3f9e"/></svg>',
- box:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><path d="M11 17l11-5 11 5v12l-11 5-11-5z" fill="#1d3f9e"/><path d="M11 17l11 5 11-5M22 22v12" stroke="#ffc93c" stroke-width="2" fill="none"/></svg>',
- biz:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><rect x="12" y="11" width="20" height="23" rx="2" fill="#1d3f9e"/><g fill="#fff"><rect x="16" y="15" width="4" height="4"/><rect x="24" y="15" width="4" height="4"/><rect x="16" y="22" width="4" height="4"/><rect x="24" y="22" width="4" height="4"/></g></svg>',
- win:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><rect x="11" y="11" width="22" height="22" rx="2" fill="#bfe0ff" stroke="#1d3f9e" stroke-width="3"/><path d="M22 11v22M11 22h22" stroke="#1d3f9e" stroke-width="3"/></svg>',
- cal:'<svg viewBox="0 0 44 44"><rect width="44" height="44" rx="12" fill="#ffc93c"/><rect x="11" y="13" width="22" height="20" rx="3" fill="#1d3f9e"/><rect x="11" y="13" width="22" height="6" fill="#132c73"/><path d="M17 26l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
-};
-const svc=[
- ['home','House cleaning','Dusting, vacuuming, mopping, kitchens and bathrooms. Keep your home fresh week after week.'],
- ['deep','Deep cleaning','A top-to-bottom clean for the spots that get missed: baseboards, cabinets, appliances and more.'],
- ['box','Move-in & move-out','Leave your old place spotless or start fresh in your new one.'],
- ['biz','Commercial cleaning','Offices, churches and small businesses, cleaned on a schedule that works around your hours.'],
- ['win','Window cleaning','Streak-free windows, inside and out.'],
- ['cal','Recurring plans','Weekly, every two weeks or monthly. Set it once and we take care of the rest.']
-];
-document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>`<article>${ic[i]}<h3>${t}</h3><p>${d}</p></article>`).join('');
-const f=document.getElementById('qf'),er=document.getElementById('er');
-f.addEventListener('submit',e=>{
-  e.preventDefault();
-  const n=document.getElementById('n').value.trim(),p=document.getElementById('ph').value.trim();
-  if(!n||!p){er.textContent='Please add your name and phone number so we can reach you.';return}
-  er.textContent='';f.classList.add('done');
-});
-}
+(() => {
+  // Hero: tick the clipboard off once, then stamp it.
+  const items = [...document.querySelectorAll('#todo li')], stamp = document.getElementById('stamp');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) { items.forEach(li => li.classList.add('on')); stamp.classList.add('on'); }
+  else {
+    items.forEach((li, i) => setTimeout(() => li.classList.add('on'), 600 + i * 520));
+    setTimeout(() => stamp.classList.add('on'), 600 + items.length * 520 + 150);
+  }
+
+  // Services: tabs that swap the "what's included" checklist.
+  const S = [
+    { t: 'House cleaning', d: 'Regular cleaning that keeps your home fresh week after week.', best: 'Busy families and anyone who wants their weekends back.',
+      inc: ['Kitchen counters, sink and stovetop', 'Bathrooms: tub, shower, toilet and mirrors', 'Dusting of reachable surfaces', 'Vacuuming and mopping all floors', 'Beds made and trash taken out', 'A final walk-through before we leave'] },
+    { t: 'Deep cleaning', d: 'A top-to-bottom clean for the spots regular cleaning misses.', best: 'A first visit, spring cleaning or before guests arrive.',
+      inc: ['Everything in a house cleaning', 'Baseboards, door frames and trim', 'Inside the microwave and outside of appliances', 'Cabinet fronts and handles', 'Light switches and outlets', 'Blinds and window sills'] },
+    { t: 'Move-in & move-out', d: 'Leave your old place spotless, or start fresh in a new one.', best: 'Renters, landlords and homes about to go on the market.',
+      inc: ['Inside cabinets, drawers and closets', 'Inside the fridge and oven', 'Bathrooms scrubbed top to bottom', 'Walls spot-cleaned', 'Floors vacuumed and mopped', 'Ready for the walk-through'] },
+    { t: 'Commercial', d: 'Offices, churches and small businesses, cleaned around your hours.', best: 'Workplaces that need to look right for customers and staff.',
+      inc: ['Desks, counters and common areas', 'Restrooms cleaned and restocked', 'Break room and kitchen', 'Floors vacuumed and mopped', 'Trash and recycling emptied', 'Evening or weekend scheduling'] },
+    { t: 'Windows', d: 'Streak-free windows, inside and out.', best: 'Letting more light in at home or at the shop.',
+      inc: ['Glass cleaned inside and out', 'Frames and sills wiped', 'Screens dusted', 'Hard-water spots treated', 'Storefront glass', 'Can be added to any clean'] },
+  ];
+  const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+  tabs.innerHTML = S.map((s, i) => `<button role="tab" id="t${i}" aria-controls="panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${s.t}</button>`).join('');
+  const show = i => {
+    const s = S[i];
+    [...tabs.children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+    panel.setAttribute('aria-labelledby', 't' + i);
+    panel.innerHTML = `<div><h3>${s.t}</h3><p class="desc">${s.d}</p><p class="best"><b>Good for</b>${s.best}</p></div><ul class="incl">${s.inc.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show([...tabs.children].indexOf(b)); });
+  tabs.addEventListener('keydown', e => {
+    const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+    const cur = [...tabs.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+    const nx = (cur + k + S.length) % S.length; show(nx); tabs.children[nx].focus();
+  });
+  show(0);
+
+  // Quote form (preview only).
+  const f = document.getElementById('qf'), er = document.getElementById('er');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('n').value.trim(), p = document.getElementById('ph').value.trim();
+    if (!n || !p) { er.textContent = 'Add your name and phone number so we can reach you.'; (n ? document.getElementById('ph') : document.getElementById('n')).focus(); return; }
+    er.textContent = ''; f.classList.add('done');
+  });
+})();
 </script>
 </body>
 </html>
