@@ -118,6 +118,11 @@ section{padding:96px 0}
 .fact{background:var(--surface);padding:22px 24px;display:grid;grid-template-columns:150px 1fr;gap:16px;font-size:15px}
 .fact dt{color:var(--muted)}
 .fact dd{margin:0;color:var(--text);font-weight:500}
+.founder{margin-top:56px;padding:40px;display:grid;grid-template-columns:1fr 1.6fr;gap:48px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.founder h3{font-size:26px;letter-spacing:-.02em;margin:12px 0 6px}
+.founder .role{color:var(--muted);font-size:15.5px;margin:0}
+.founder .bio p{color:#d3d6dc;font-size:17px;line-height:1.7;margin:0 0 16px}
+.founder .bio p:last-child{margin:0;color:var(--text);font-weight:600}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
@@ -287,7 +292,8 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
 @media(max-width:1180px){.navlinks{gap:18px}.navlinks>a:not(.btn){font-size:14px}.nav .btn.small{padding:8px 14px}}
 @media(max-width:980px){
   .pkgs{grid-template-columns:1fr;max-width:560px}
-  .hero-grid,.about,.faq-grid,.contact{grid-template-columns:1fr}
+  .hero-grid,.about,.faq-grid,.contact,.founder{grid-template-columns:1fr}
+  .founder{gap:24px}
   .reviews{grid-template-columns:1fr 1fr}
   .stories{grid-template-columns:1fr}
   .hero-grid{gap:44px}.about,.faq-grid{gap:32px}
@@ -310,6 +316,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   .services,.principles,.steps,.row,.reviews{grid-template-columns:1fr}
   .spotlight{grid-template-columns:1fr;padding:30px 24px}.spotlight .qmark{font-size:80px;margin:0}
   .contact{padding:26px;gap:32px}
+  .founder{padding:26px;margin-top:40px}
   .fact{grid-template-columns:1fr;gap:4px}
   .actions .btn{flex:1 1 200px}
   .foot{grid-template-columns:1fr}
@@ -552,6 +559,20 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
       </dl>
     </div>
   </div>
+  <div class="wrap">
+    <div class="founder" id="founder">
+      <div>
+        <span class="eyebrow">Meet the founder</span>
+        <h3>Alpha Oumar Sow</h3>
+        <p class="role">Founder of AlphaTechForge<br>IT and cybersecurity student, Northeastern University</p>
+      </div>
+      <div class="bio">
+        <p>I got my start in IT as a student at Brooklyn International High School, where I helped troubleshoot laptops and fix everyday tech problems. I found that I enjoyed solving those problems and explaining them in plain language.</p>
+        <p>Today, I'm completing my degree in Information Technology and Cybersecurity at Northeastern University. I started AlphaTechForge to give small businesses reliable websites and IT help, with clear pricing and security in mind from the start.</p>
+        <p>When you work with AlphaTechForge, you work directly with me.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="reviews">
@@ -700,6 +721,7 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
           <span>Alpha<b>Tech</b>Forge</span>
         </a>
         <p>Professional web, security, IT and data services for small businesses and professionals.</p>
+        <p><a href="#founder">Founded by Alpha Oumar Sow</a></p>
       </div>
       <div>
         <h2>Company</h2>
