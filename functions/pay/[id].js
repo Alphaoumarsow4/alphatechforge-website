@@ -22,11 +22,20 @@ const page = (title, body, status = 200) =>
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 const notice = (h, msg = "") => `<div class="p-head"><h2>${h}</h2></div><div class="p-body"><p class="muted">${msg}</p></div>`;
 
+// A link is valid if it carries the signed token, or the random token stored on the payment row.
+function sameToken(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length < 24 || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 async function load(env, id, token) {
-  if (!(await checkPayToken(env, id, token))) return { error: page("Link not valid", notice("This payment link isn't valid", "Please ask AlphaTechForge for a new link."), 404) };
+  const invalid = { error: page("Link not valid", notice("This payment link isn't valid", "Please ask AlphaTechForge for a new link."), 404) };
   const db = await getDb(env);
   const payment = await db.prepare("SELECT * FROM payments WHERE id = ?").bind(id).first();
-  if (!payment) return { error: page("Link not valid", notice("This payment link isn't valid", "Please ask AlphaTechForge for a new link."), 404) };
+  if (!payment) return invalid;
+  if (!(await checkPayToken(env, id, token)) && !sameToken(token, payment.pay_token)) return invalid;
   if (payment.status === "paid") return { error: page("Paid", notice("Payment received ✓", "Thank you! Your payment is confirmed. You can follow your project in the <a href='/portal/'>client portal</a>.")) };
   const project = await db.prepare("SELECT * FROM projects WHERE id = ?").bind(payment.project_id).first();
   if (!project || project.status === "cancelled") return { error: page("Closed", notice("This project is closed"), 410) };

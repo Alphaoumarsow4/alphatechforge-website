@@ -49,7 +49,7 @@ export async function getDb(env) {
   if (!schemaReady) {
     await env.DB.batch(SCHEMA.map(sql => env.DB.prepare(sql)));
     // Columns added after a table was first created (fails harmlessly if the column already exists).
-    for (const sql of ["ALTER TABLE reviews ADD COLUMN featured INTEGER NOT NULL DEFAULT 0"]) {
+    for (const sql of ["ALTER TABLE reviews ADD COLUMN featured INTEGER NOT NULL DEFAULT 0", "ALTER TABLE payments ADD COLUMN pay_token TEXT"]) {
       try { await env.DB.prepare(sql).run(); } catch {}
     }
     schemaReady = true;
