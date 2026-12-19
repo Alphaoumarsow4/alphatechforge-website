@@ -170,7 +170,7 @@
           ${p.payments.map(x => `<div class="pay-row"><span class="l"><b>${esc(x.label)} · ${money(x.amountCents)}</b><small>${x.status === "paid" ? "Paid " + fmtDay(x.paidAt) : "Due"}</small></span>
             <span style="display:flex;gap:6px">${x.status === "paid"
               ? `<button class="btn small" type="button" data-payment-status="${x.id}" data-to="due">Mark unpaid</button>`
-              : `<button class="btn small" type="button" data-payment-status="${x.id}" data-to="paid">Mark paid</button><button class="btn small danger" type="button" data-del-payment="${x.id}">Remove</button>`}</span></div>`).join("") || '<p class="muted small">No payments.</p>'}
+              : `<button class="btn small primary" type="button" data-pay-link="${x.id}">Copy pay link</button><button class="btn small" type="button" data-payment-status="${x.id}" data-to="paid">Mark paid</button><button class="btn small danger" type="button" data-del-payment="${x.id}">Remove</button>`}</span></div>`).join("") || '<p class="muted small">No payments.</p>'}
           <form data-add-payment="${p.id}" class="row" style="align-items:end">
             <div class="field"><label>Request a payment</label><input name="label" maxlength="60" placeholder="e.g. Final payment" required></div>
             <div class="field"><label>Amount (USD)</label><input name="amount" type="number" min="0.5" step="0.01" required></div>
@@ -291,6 +291,15 @@
       const input = ext.closest("form").due;
       const base = input.value ? new Date(input.value).getTime() : now();
       input.value = toLocalInput(base + +ext.dataset.extend * HOUR);
+      return;
+    }
+    const pl = e.target.closest("[data-pay-link]");
+    if (pl) {
+      pl.disabled = true;
+      api(`/api/admin/payments/${encodeURIComponent(pl.dataset.payLink)}/link`).then(async r => {
+        try { await navigator.clipboard.writeText(r.url); toast("Pay link copied. Paste it in a text or email to the client."); }
+        catch { prompt("Copy this pay link and send it to the client:", r.url); }
+      }).catch(x => toast(x.message, true)).finally(() => { pl.disabled = false; });
       return;
     }
     const sq = e.target.closest("[data-send-quote]");
