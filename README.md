@@ -46,6 +46,16 @@ Email delivery won't work until the following steps are done.
 
 If the variables are missing, the form shows a message asking visitors to use the email link instead.
 
+After a successful inquiry the visitor also gets an automatic confirmation email ("we'll send a quote within
+24 hours"). Replies to it go to `REPLY_TO` (optional variable, defaults to `alphatechforgestudio@gmail.com`).
+
+## Sending quotes
+
+In the admin dashboard, create a **New project or estimate**, choose **Estimate**, add the line items and keep
+"Email the client" ticked. The client receives the full quote (items, total, delivery time, payment schedule)
+plus a button to approve and pay in the portal. If the email fails, the dashboard says why instead of showing
+success. Use **Email quote to client** on any estimate to send or re-send it.
+
 ## Online payments (Stripe)
 
 Website packages can be booked and paid online. The visitor picks a package and add-ons, accepts the

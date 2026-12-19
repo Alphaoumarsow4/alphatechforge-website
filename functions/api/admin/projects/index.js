@@ -1,8 +1,9 @@
 // Admin: create a project or an estimate for a client.
 import { HOUR, clean, cleanEmail, handle, json, newId, readJson, validEmail, money, HttpError } from "../../../_lib/core.js";
 import { requireAdmin } from "../../../_lib/auth.js";
-import { DEFAULT_HOURS, SERVICES, addEvent, ensureUser, getDb, splitPayments } from "../../../_lib/db.js";
-import { notify } from "../../../_lib/services.js";
+import { DEFAULT_HOURS, SERVICES, addEvent, ensureUser, getDb, loadProjects, splitPayments } from "../../../_lib/db.js";
+import { sendEmail } from "../../../_lib/services.js";
+import { sendQuoteEmail } from "../../../_lib/quotes.js";
 
 export const onRequestPost = handle(async ({ request, env }) => {
   await requireAdmin(request, env);
@@ -64,21 +65,36 @@ export const onRequestPost = handle(async ({ request, env }) => {
     )
   ];
   await db.batch(statements);
-  await addEvent(db, id, status === "estimate" ? `Estimate sent (${money(total)})` : "Project booked. The countdown has started.");
+  await addEvent(db, id, status === "estimate" ? `Estimate created (${money(total)})` : "Project booked. The countdown has started.");
 
+  // The email is sent after saving, and a failure is reported back to the admin instead of being
+  // swallowed: before, a failed quote email looked like a success and the client never got it.
+  let emailed = null, emailError = "";
   if (data.notify !== false) {
-    await notify(env, {
-      to: clientEmail,
-      subject: status === "estimate" ? `Your estimate from AlphaTechForge: ${title}` : `Your project is set up: ${title}`,
-      lines: [
-        clientName ? `Hi ${clientName.split(" ")[0]},` : "Hi,",
-        status === "estimate"
-          ? `Your written estimate for "${title}" is ready (${money(total)}). You can review it, ask questions and approve it in your client portal.`
-          : `Your project "${title}" is set up. You can follow its progress, countdown and files in your client portal.`,
-        "Sign in with this email address; we'll send you a one-time sign-in link."
-      ],
-      button: { label: "Open your client portal", url: `${new URL(request.url).origin}/portal/` }
-    });
+    const origin = new URL(request.url).origin;
+    try {
+      if (status === "estimate") {
+        const [project] = await loadProjects(db, "p.id = ?", [id]);
+        await sendQuoteEmail(env, origin, project);
+        await addEvent(db, id, `Quote emailed to ${clientEmail}`);
+      } else {
+        await sendEmail(env, {
+          to: clientEmail,
+          subject: `Your project is set up: ${title}`,
+          lines: [
+            clientName ? `Hi ${clientName.split(" ")[0]},` : "Hi,",
+            `Your project "${title}" is set up. You can follow its progress, countdown and files in your client portal.`,
+            "Sign in with this email address; we'll send you a one-time sign-in link."
+          ],
+          button: { label: "Open your client portal", url: `${origin}/portal/` }
+        });
+      }
+      emailed = true;
+    } catch (err) {
+      console.error("Client email failed", err?.message);
+      emailed = false;
+      emailError = err instanceof HttpError ? err.message : "Email could not be sent.";
+    }
   }
-  return json({ ok: true, id });
+  return json({ ok: true, id, emailed, emailError });
 });

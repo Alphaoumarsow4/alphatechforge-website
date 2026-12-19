@@ -104,6 +104,40 @@ ${message}`;
     }, 502);
   }
 
+  // Confirmation for the visitor, so they know the request arrived and a quote is coming.
+  // Best effort: the inquiry already reached us, so a failure here must not show an error.
+  const firstName = name.split(/\s+/)[0];
+  const replyTo = env.REPLY_TO || "alphatechforgestudio@gmail.com";
+  try {
+    const confirm = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        from: env.CONTACT_FROM,
+        to: [email],
+        reply_to: replyTo,
+        subject: "We got your request - AlphaTechForge",
+        text: `Hi ${firstName},
+
+Thanks for contacting AlphaTechForge. We received your request for ${service} and will email you a quote within 24 hours (usually sooner).
+
+Your request:
+${message}
+
+If you want to add details or photos, just reply to this email.
+
+Alpha Oumar Sow
+AlphaTechForge | alphatechforge.com`
+      })
+    });
+    if (!confirm.ok) console.error("Confirmation email error", confirm.status, (await confirm.text()).slice(0, 300));
+  } catch (err) {
+    console.error("Confirmation email failed", err?.message);
+  }
+
   return json({ ok: true });
 }
 

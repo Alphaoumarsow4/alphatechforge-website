@@ -103,7 +103,7 @@
     <div class="field"><label for="n-schedule">Payment schedule</label>
       <select id="n-schedule"><option value="100">100% upfront</option><option value="50">50% to start, 50% on delivery</option><option value="40">40% to start, 30% midway, 30% on delivery</option></select></div>
     <div class="field"><label for="n-notes">Private notes (only you see these)</label><textarea id="n-notes" maxlength="2000"></textarea></div>
-    <label class="check"><input type="checkbox" id="n-notify" checked> Email the client a link to their portal</label>
+    <label class="check"><input type="checkbox" id="n-notify" checked> Email the client (estimates include the full quote with prices)</label>
     <p class="error" id="n-error" role="alert" hidden></p>
     <div><button class="btn primary" type="submit">Create</button></div>
   </form>
@@ -157,6 +157,8 @@
           <label class="check"><input type="checkbox" name="notify" checked> Email the client about this update</label>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn primary small" type="submit">Save changes</button>
+            ${p.items.length && ["estimate", "booked"].includes(p.status)
+              ? `<button class="btn small" type="button" data-send-quote="${p.id}">✉ ${p.events.some(e => e.text.startsWith("Quote emailed")) ? "Re-send" : "Email"} quote to client</button>` : ""}
             ${p.status === "done" || p.status === "cancelled"
               ? `<button class="btn small" type="button" data-reopen="${p.id}">Reopen project</button>`
               : `<button class="btn small" type="button" data-complete="${p.id}" style="border-color:var(--ok);color:var(--ok)">✓ Mark as completed</button>`}
@@ -291,6 +293,13 @@
       input.value = toLocalInput(base + +ext.dataset.extend * HOUR);
       return;
     }
+    const sq = e.target.closest("[data-send-quote]");
+    if (sq) {
+      const p = projects.find(x => x.id === sq.dataset.sendQuote);
+      const total = p.items.reduce((s, i) => s + i.amountCents, 0);
+      if (!confirm(`Email the quote for "${p.title}" (${money(total)}) to ${p.clientEmail}?`)) return;
+      return act(sq, () => api(`/api/admin/projects/${encodeURIComponent(p.id)}/send-quote`, { method: "POST", body: {} }), `Quote sent to ${p.clientEmail}`);
+    }
     const done = e.target.closest("[data-complete]");
     if (done) {
       const form = done.closest("form"), p = projects.find(x => x.id === done.dataset.complete);
@@ -353,12 +362,14 @@
     const err = $("#n-error"), btn = e.target.querySelector("button[type=submit]");
     err.hidden = true; btn.disabled = true;
     try {
-      await api("/api/admin/projects", { method: "POST", body: {
+      const res = await api("/api/admin/projects", { method: "POST", body: {
         clientEmail: $("#n-email").value, clientName: $("#n-name").value, title: $("#n-title").value,
         service: $("#n-service").value, status: $("#n-type").value, durationHours: Number($("#n-hours").value),
         items: $$(".it", items).map(r => ({ name: r.children[0].value, amount: r.children[1].value })),
         schedule: SCHEDULES[$("#n-schedule").value], notes: $("#n-notes").value, notify: $("#n-notify").checked } });
-      dlg.close(); toast("Created");
+      dlg.close();
+      if (res && res.emailed === false) alert(`Saved, but the email to the client FAILED.\n\n${res.emailError}\n\nFix the problem, then use "Email quote to client" on the project.`);
+      else toast(res && res.emailed ? "Created and emailed to the client" : "Created");
       tab = $("#n-type").value === "estimate" ? "estimate" : "active";
       $$("#tabs [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x.dataset.tab === tab)));
       await load();
