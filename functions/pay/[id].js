@@ -8,30 +8,32 @@ import { createCheckoutSession } from "../_lib/services.js";
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Same look as the client portal (/portal/portal.css): header, project card, items, pay row, terms box.
+const LOGO = `<svg viewBox="0 0 40 46" fill="none" aria-hidden="true"><path d="M20 2 36 8v14c0 10-6 17-16 22C10 39 4 32 4 22V8L20 2Z" stroke="#D9B461" stroke-width="3"/><path d="m11 32 9-21 9 21M15 25h10" stroke="#F5F3EE" stroke-width="3.5" stroke-linecap="square"/><path d="M17 25h6" stroke="#F47A3B" stroke-width="3.5"/></svg>`;
 const page = (title, body, status = 200) =>
   new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} | AlphaTechForge</title><meta name="robots" content="noindex">
-<style>body{margin:0;background:#12141a;color:#e9e6df;font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-main{max-width:520px;margin:0 auto;padding:40px 20px}.brand{font-weight:700;font-size:20px;margin-bottom:28px}.brand b{color:#d9b461}
-.card{background:#1a1d25;border:1px solid #2a2f3a;border-radius:14px;padding:24px}h1{font-size:22px;margin:0 0 6px}
-.muted{color:#9aa0ab;font-size:14px}table{width:100%;border-collapse:collapse;margin:18px 0}td{padding:9px 0;border-bottom:1px solid #2a2f3a}
-td:last-child{text-align:right;white-space:nowrap}tr.total td{font-weight:700;border-bottom:0;border-top:2px solid #e9e6df}
-label{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:15px}input{margin-top:5px;width:18px;height:18px;accent-color:#d9b461}
-a{color:#d9b461}button{width:100%;background:#d9b461;color:#12141a;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:700;cursor:pointer}
-.err{color:#f08a8a}</style></head><body><main><div class="brand">Alpha<b>Tech</b>Forge</div><div class="card">${body}</div>
-<p class="muted" style="text-align:center;margin-top:20px">Payments are processed securely by Stripe. Questions? Reply to our email.</p></main></body></html>`,
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/portal/portal.css">
+<style>main{padding:28px 0 60px}.p-body{display:grid;gap:14px}.err{color:var(--bad);margin:0}</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/">${LOGO}<span>Alpha<b>Tech</b>Forge</span><small>Client portal</small></a>
+<a class="btn small" href="/portal/">Sign in</a></div></header>
+<main class="wrap" style="max-width:720px"><article class="project">${body}</article>
+<p class="muted small" style="text-align:center;margin-top:18px">Payments are processed securely by Stripe. Questions? Reply to our email.</p></main></body></html>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+const notice = (h, msg = "") => `<div class="p-head"><h2>${h}</h2></div><div class="p-body"><p class="muted">${msg}</p></div>`;
 
 async function load(env, id, token) {
-  if (!(await checkPayToken(env, id, token))) return { error: page("Link not valid", "<h1>This payment link isn't valid</h1><p class='muted'>Please ask AlphaTechForge for a new link.</p>", 404) };
+  if (!(await checkPayToken(env, id, token))) return { error: page("Link not valid", notice("This payment link isn't valid", "Please ask AlphaTechForge for a new link."), 404) };
   const db = await getDb(env);
   const payment = await db.prepare("SELECT * FROM payments WHERE id = ?").bind(id).first();
-  if (!payment) return { error: page("Link not valid", "<h1>This payment link isn't valid</h1>", 404) };
-  if (payment.status === "paid") return { error: page("Already paid", "<h1>This payment is already paid</h1><p class='muted'>Thank you! Nothing more is needed.</p>") };
+  if (!payment) return { error: page("Link not valid", notice("This payment link isn't valid", "Please ask AlphaTechForge for a new link."), 404) };
+  if (payment.status === "paid") return { error: page("Paid", notice("Payment received ✓", "Thank you! Your payment is confirmed. You can follow your project in the <a href='/portal/'>client portal</a>.")) };
   const project = await db.prepare("SELECT * FROM projects WHERE id = ?").bind(payment.project_id).first();
-  if (!project || project.status === "cancelled") return { error: page("Closed", "<h1>This project is closed</h1>", 410) };
+  if (!project || project.status === "cancelled") return { error: page("Closed", notice("This project is closed"), 410) };
   const { results: items } = await db.prepare("SELECT * FROM items WHERE project_id = ? ORDER BY position").bind(project.id).all();
-  return { db, payment, project, items };
+  const { results: pays } = await db.prepare("SELECT amount_cents, status FROM payments WHERE project_id = ?").bind(project.id).all();
+  const paid = pays.filter(x => x.status === "paid").reduce((s, x) => s + x.amount_cents, 0);
+  return { db, payment, project, items, paid };
 }
 
 export async function onRequestGet({ request, env, params }) {
@@ -41,16 +43,21 @@ export async function onRequestGet({ request, env, params }) {
   const { payment, project, items } = r;
   const total = items.reduce((s, i) => s + i.amount_cents, 0);
   const failed = url.searchParams.get("e");
+  const paidSoFar = r.paid;
   return page(`Pay ${money(payment.amount_cents)}`, `
-    <h1>${esc(project.title)}</h1><div class="muted">${esc(project.service)}</div>
-    <table>${items.map(i => `<tr><td>${esc(i.name)}</td><td>${money(i.amount_cents)}</td></tr>`).join("")}
-    <tr class="total"><td>Total</td><td>${money(total)}</td></tr></table>
-    <p><b>Paying now:</b> ${esc(payment.label)} &middot; <b>${money(payment.amount_cents)}</b></p>
-    <form method="post">
-      ${failed ? `<p class="err">${failed === "terms" ? "Please accept the Terms of Service to continue." : "We couldn't start the payment. Please try again."}</p>` : ""}
-      <label><input type="checkbox" name="agree" value="1" required> I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a>.</label>
-      <button type="submit">Pay ${money(payment.amount_cents)} securely</button>
-    </form>`);
+    <div class="p-head"><div><h2>${esc(project.title)}</h2><div class="meta">${esc(project.service)}</div></div>
+      <span class="pill warn">1 due</span></div>
+    <div class="p-body">
+      <div class="lines">${items.map(i => `<div><span>${esc(i.name)}</span><span class="amt">${money(i.amount_cents)}</span></div>`).join("")}
+        <div class="total"><span>Total</span><span class="amt">${money(total)}</span></div></div>
+      <form method="post" style="display:grid;gap:14px">
+        ${failed ? `<p class="err">${failed === "terms" ? "Please accept the Terms of Service first." : "We couldn't start the payment. Please try again."}</p>` : ""}
+        <div class="pay-row"><span class="l"><b>${esc(payment.label)} · ${money(payment.amount_cents)}</b><small>Due</small></span>
+          <button class="btn small primary" type="submit">Pay ${money(payment.amount_cents)}</button></div>
+        <label class="check"><input type="checkbox" name="agree" value="1" required><span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a>.</span></label>
+      </form>
+      <p class="muted small" style="margin:0">Paid so far: ${money(paidSoFar)}</p>
+    </div>`);
 }
 
 export async function onRequestPost({ request, env, params }) {
