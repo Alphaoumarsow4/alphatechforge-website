@@ -157,7 +157,7 @@
           <label class="check"><input type="checkbox" name="notify" checked> Email the client about this update</label>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn primary small" type="submit">Save changes</button>
-            ${p.items.length && ["estimate", "booked"].includes(p.status)
+            ${p.items.length && p.status !== "cancelled"
               ? `<button class="btn small" type="button" data-send-quote="${p.id}">✉ ${p.events.some(e => e.text.startsWith("Quote emailed")) ? "Re-send" : "Email"} quote to client</button>` : ""}
             ${p.status === "done" || p.status === "cancelled"
               ? `<button class="btn small" type="button" data-reopen="${p.id}">Reopen project</button>`

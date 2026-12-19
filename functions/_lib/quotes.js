@@ -14,7 +14,8 @@ export async function sendQuoteEmail(env, origin, project) {
   const total = project.items.reduce((s, i) => s + i.amountCents, 0);
   const first = (project.clientName || "").trim().split(/\s+/)[0];
   const due = project.payments.filter(p => p.status === "due");
-  const delivery = hoursLabel(project.durationHours);
+  const isEstimate = project.status === "estimate";
+  const delivery = isEstimate ? hoursLabel(project.durationHours) : "";
 
   await sendEmail(env, {
     to: project.clientEmail,
@@ -32,6 +33,6 @@ export async function sendQuoteEmail(env, origin, project) {
         : "",
       "To approve and pay securely, open your client portal and sign in with this email address (we'll send you a one-time sign-in link). Questions or changes? Just reply to this email."
     ].filter(Boolean),
-    button: { label: "Review and approve your quote", url: `${origin}/portal/` }
+    button: { label: isEstimate ? "Review and approve your quote" : "View and pay in your portal", url: `${origin}/portal/` }
   });
 }
