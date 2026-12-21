@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everwild Coffee | Mobile espresso bar in the Florida Panhandle</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Everwild Coffee, a mobile espresso and beverage bar based in Chipley, Florida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the trailer drives to your event. Pick the event and the world behind the trailer changes. Then one tall glass that fills a pour per visit. */
+:root{--mint:#CFE5D6;--sea:#2C6E63;--deep:#173F3A;--coral:#F2785C;--peach:#FFD9BF;--white:#fff;--sky:#9FD6E8;--sky2:#E6F5F3;--ground:#7FAF6E}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--deep);font:18px/1.55 "Nunito Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}h1,h2,.nm{font-family:Caprasimo,Georgia,serif;font-weight:400}a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.note{background:var(--deep);color:#fff;font-size:14px;text-align:center;padding:8px 18px}
+.w{max-width:1080px;margin:auto;padding:0 max(5vw,18px)}
+.road{position:relative;background:linear-gradient(var(--sky),var(--sky2) 74%);overflow:hidden;transition:background .3s}
+.road[data-e=wedding]{--sky:#5C4A86;--sky2:#F6B7A6;--ground:#5D8060;color:#fff}
+.road[data-e=party]{--sky:#F59A6B;--sky2:#FFE3B8;--ground:#8BA85A}
+.road[data-e=office]{--sky:#B9DDF2;--sky2:#F1F8FC;--ground:#9FB3AF}
+.road .w{position:relative;z-index:1}
+.bar{display:flex;justify-content:space-between;align-items:center;padding-top:20px}
+.nm{font-size:25px}.bar a{font-weight:800;text-underline-offset:5px}
+h1{font-size:clamp(44px,7.6vw,96px);line-height:1;letter-spacing:-.01em;max-width:11ch;margin-top:clamp(24px,4vw,46px)}
+.lead{font-size:20px;max-width:31em;margin-top:16px}
+.signs{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:26px 0 0}
+.signs legend{font-weight:800;margin-bottom:10px;padding:0}
+.signs input{position:absolute;opacity:0}
+.signs span{display:block;background:#fff;color:var(--deep);font-weight:700;padding:11px 18px;border-radius:5px 22px 22px 5px;cursor:pointer}
+.signs input:checked+span{background:var(--coral);color:#2B0F08}
+.signs input:focus-visible+span{outline:3px solid var(--deep);outline-offset:3px}
+#scene{overflow:visible;display:block;width:100%;height:clamp(250px,37vw,470px);margin-top:10px}
+#scene [data-s]{opacity:0;transition:opacity .35s}#scene [data-s].on{opacity:1}
+.pour{padding-top:84px;padding-bottom:84px}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05}
+.pour>p{font-size:20px;max-width:32em;margin-top:14px}
+.dr{list-style:none;padding:0;margin-top:34px;columns:2;column-gap:60px}
+.dr li{break-inside:avoid;padding:14px 0;border-bottom:2px solid var(--mint);display:flex;align-items:center;gap:16px;font-size:21px;font-weight:700}
+.dr i{width:34px;height:34px;border-radius:50%;flex:none;border:5px solid #fff;box-shadow:0 0 0 2px var(--deep);background:var(--c)}
+.club{background:var(--mint);padding:84px 0}
+.club .w{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px 80px;align-items:center}
+.glass{width:100%;max-width:300px;margin:auto;display:block}
+.glass rect.l{transition:opacity .3s}
+.club p{margin-top:14px;font-size:19px;max-width:30em}
+.count{font-weight:800;min-height:3.1em}
+button{font:800 18px "Nunito Sans",sans-serif;cursor:pointer;border:0;border-radius:30px;padding:15px 26px;background:var(--deep);color:#fff}
+button:hover{background:var(--sea)}button.alt{background:none;color:var(--deep);text-decoration:underline;text-underline-offset:5px;padding:15px 10px}
+.acts{margin-top:20px;display:flex;flex-wrap:wrap;gap:6px}
+.eg{display:inline-block;background:#fff;padding:8px 14px;border-radius:6px;font-weight:700;font-size:16px!important}
+.join{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-top:2px solid var(--sea);padding-top:22px}
+label{font-weight:700;display:block}
+form input,form select{font:17px "Nunito Sans",sans-serif;color:var(--deep);padding:12px 14px;border:2px solid var(--sea);border-radius:8px;width:100%;margin-top:5px;background:#fff}
+.join label{flex:1 1 170px}.msg{flex-basis:100%;min-height:1.6em;font-size:16px!important;margin-top:8px!important}
+.two{padding-top:84px;padding-bottom:84px;text-align:center}.two p{font-size:21px;max-width:33em;margin:16px auto 0}
+.book{background:var(--peach);padding:84px 0}
+.book form{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.book form button{justify-self:start}.book .msg{grid-column:1/-1}.book input,.book select{border-color:var(--deep)}
+.tel{font-weight:800;white-space:nowrap}
+footer{background:var(--deep);color:#fff;padding:28px 0;font-size:16px}
+@media(max-width:760px){.dr{columns:1}.club .w{grid-template-columns:1fr}.glass{max-width:210px}.book form{grid-template-columns:1fr}.pour,.club,.two,.book{padding-top:58px;padding-bottom:58px}.nm{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not Everwild Coffee's official website.</div>
+<main>
+<section class="road" id="road" data-e="popup"><div class="w"><div class="bar"><p class="nm">Everwild Coffee</p><a href="tel:+13863365472">(386) 336-5472</a></div>
+<h1>The coffee bar comes to you.</h1><p class="lead">A mobile espresso and drinks trailer for events across the Florida Panhandle.</p>
+<fieldset class="signs" id="signs"><legend>Where should we park?</legend><label><input type="radio" name="e" value="popup" checked><span>A pop-up</span></label><label><input type="radio" name="e" value="wedding"><span>A wedding</span></label><label><input type="radio" name="e" value="office"><span>Your office</span></label><label><input type="radio" name="e" value="party"><span>A party</span></label></fieldset></div>
+<svg id="scene" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of a mint coffee trailer parked at an event"></svg></section>
+<section class="w pour"><h2>Poured from the window</h2><p>Organic, fair-trade espresso, roasted in the Panhandle, and plenty for people who don't drink coffee.</p><ul class="dr"><li style="--c:#5A321E"><i></i>Espresso and coffee</li><li style="--c:#8DB255"><i></i>Matcha</li><li style="--c:#C98A4B"><i></i>Chai</li><li style="--c:#F2785C"><i></i>Signature refreshers</li><li style="--c:#B79AD0"><i></i>Boba</li><li style="--c:#F3C64E"><i></i>Wellness drinks</li><li style="--c:#7CC3C9"><i></i>Mocktails</li><li style="--c:#D94F6B"><i></i>Cocktails</li></ul></section>
+<section class="club" id="club"><div class="w"><svg class="glass" id="glass" viewBox="0 0 240 400" role="img" aria-labelledby="count"></svg><div><h2>Every visit adds a pour</h2><p>Find the trailer, get a drink, and your glass fills up. A full glass earns a reward. Try it:</p><p class="count" id="count" aria-live="polite"></p><p class="eg">Example reward: a free drink. You choose the real one.</p><div class="acts"><button type="button" id="add">Add a visit</button><button type="button" class="alt" id="again">Start over</button></div>
+<form class="join" id="join" novalidate><label>First name<input name="name" autocomplete="given-name"></label><label>Phone or email<input name="phone"></label><button>Join the club</button><p class="msg" role="status"></p></form></div></div></section>
+<section class="w two"><h2>A husband-and-wife team</h2><p>We serve weddings, corporate events, private parties and pop-ups from one small coffee trailer, with a full bar of drinks made by hand.</p></section>
+<section class="book" id="book"><div class="w"><h2>Book the trailer</h2><form id="bk" novalidate><label>Event<select name="ev"><option value="popup">Pop-up</option><option value="wedding">Wedding</option><option value="office">Corporate event</option><option value="party">Private party</option></select></label><label>Date<input name="date" type="date"></label><label>Guests, roughly<input name="guests" inputmode="numeric"></label><label>Your name<input name="name" autocomplete="name"></label><label>Phone or email<input name="phone"></label><label>Town<input name="town" autocomplete="address-level2"></label><button>Ask about my date</button><p class="msg" role="status"></p></form><p>Rather talk? Call <a class="tel" href="tel:+13863365472">(386) 336-5472</a>.</p></div></section>
+</main><footer><div class="w">Everwild Coffee, Chipley, Florida. Website concept designed by AlphaTechForge.</div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const palm=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 0Q4 -90 -2 -180L8 -180Q16 -90 9 0Z" fill="#8A6244"/>${[-160,-125,-90,-55,-20].map(a=>`<path d="M0 0Q50 -34 104 14Q52 -8 0 9Z" fill="${a%2?'#2C6E63':'#3C8572'}" transform="translate(3 -180) rotate(${a})"/>`).join('')}</g>`;
+const tent=(x,c)=>`<path d="M${x} 300L${x+75} 248L${x+150} 300Z" fill="${c}"/><path d="M${x+50} 300L${x+75} 248L${x+100} 300Z" fill="#fff"/><path d="M${x+8} 300V396M${x+142} 300V396" stroke="#173F3A" stroke-width="5"/><rect x="${x+14}" y="352" width="122" height="44" fill="#fff"/>`;
+const table=x=>`<ellipse cx="${x}" cy="352" rx="44" ry="10" fill="#fff"/><path d="M${x-40} 354L${x-32} 398H${x+32}L${x+40} 354Z" fill="#EFE9F2"/><circle cx="${x}" cy="336" r="11" fill="#F2A3AE"/><circle cx="${x+11}" cy="342" r="7" fill="#fff"/>`;
+let lights='<path d="M0 90Q200 170 400 96T800 96T1200 90" fill="none" stroke="#35294F" stroke-width="3"/>';for(let i=0;i<=24;i++){const x=i*50,k=(x%400)/400,y=(Math.floor(x/400)%2?96-Math.sin(k*3.14)*34:92+Math.sin(k*3.14)*36);lights+=`<circle cx="${x}" cy="${y+7}" r="7" fill="#FFE58A"/>`}
+let flags='<path d="M0 70Q600 190 1200 70" fill="none" stroke="#173F3A" stroke-width="3"/>';for(let i=0;i<24;i++){const t=(i+.5)/24,x=t*1200,y=70+240*t*(1-t);flags+=`<path d="M${x-16} ${y}H${x+16}L${x} ${y+34}Z" fill="${['#2C6E63','#fff','#D94F6B'][i%3]}"/>`}
+let blg='';[[40,190,150],[200,130,120],[900,150,130],[1040,210,150]].forEach(([x,y,w])=>{blg+=`<rect x="${x}" y="${y}" width="${w}" height="${400-y}" fill="#6F93A6"/>`;for(let r=y+20;r<370;r+=34)for(let c=x+16;c<x+w-20;c+=34)blg+=`<rect x="${c}" y="${r}" width="18" height="20" fill="#D8EDF6"/>`});
+const trailer=`<ellipse cx="600" cy="424" rx="250" ry="12" fill="#173F3A" opacity=".22"/><path d="M822 372H900L914 384" fill="none" stroke="#173F3A" stroke-width="9" stroke-linecap="round"/><rect x="384" y="150" width="440" height="230" rx="30" fill="#CFE5D6"/><path d="M384 310H824V350Q824 380 794 380H414Q384 380 384 350Z" fill="#2C6E63"/><rect x="430" y="196" width="240" height="96" fill="#3B2A22"/><rect x="450" y="244" width="62" height="48" rx="5" fill="#C7D0D2"/><rect x="458" y="252" width="46" height="9" fill="#173F3A"/><path d="M472 272v10M490 272v10" stroke="#173F3A" stroke-width="5"/>${[540,562,584].map((x,i)=>`<path d="M${x-8} 262H${x+8}L${x+5} 292H${x-5}Z" fill="${['#8DB255','#F2785C','#C98A4B'][i]}"/>`).join('')}<path d="M430 210H670" stroke="#8A6244" stroke-width="5"/>${[620,640,658].map(x=>`<rect x="${x-6}" y="268" width="11" height="24" rx="3" fill="#F3C64E"/>`).join('')}<rect x="416" y="290" width="268" height="13" rx="4" fill="#8A6244"/><path d="M418 196L396 150H704L682 196Z" fill="#fff"/>${[0,2,4].map(i=>`<path d="M${418+i*44} 196L${396+i*51.3} 150H${447.3+i*51.3}L${462+i*44} 196Z" fill="#F2785C"/>`).join('')}<rect x="716" y="190" width="72" height="172" rx="8" fill="#E9F4EC" stroke="#2C6E63" stroke-width="4"/><rect x="730" y="206" width="44" height="50" rx="5" fill="#9FD6E8"/><circle cx="776" cy="284" r="4" fill="#173F3A"/>${[520,592].map(x=>`<circle cx="${x}" cy="386" r="35" fill="#173F3A"/><circle cx="${x}" cy="386" r="15" fill="#E9F4EC"/>`).join('')}`;
+$('scene').innerHTML=`<g data-s="popup">${palm(90,400,1.35)}${palm(1120,400,1.5)}${tent(170,'#D94F6B')}${tent(935,'#F3C64E')}</g><g data-s="wedding">${lights}${palm(1130,400,1.3)}${table(120)}${table(260)}${table(980)}</g><g data-s="office">${blg}</g><g data-s="party">${flags}${palm(100,400,1.4)}<g>${[[960,250,'#D94F6B'],[1000,220,'#fff'],[1040,256,'#2C6E63']].map(([x,y,c])=>`<path d="M${x} ${y+30}Q${x-10} 330 1000 396" fill="none" stroke="#173F3A" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="25" ry="31" fill="${c}"/>`).join('')}</g>${table(250)}</g><rect y="396" width="1200" height="74" style="fill:var(--ground)"/>${trailer}`;
+function park(v){$('road').dataset.e=v;document.querySelectorAll('[data-s]').forEach(g=>g.classList.toggle('on',g.dataset.s===v));$('bk').elements.ev.value=v}
+$('signs').onchange=e=>park(e.target.value);park('popup');
+const C=['#5A321E','#C98A4B','#F3D9B8','#8DB255','#F3C64E','#F2785C','#B79AD0','#fff'],N=C.length;let v=3;
+$('glass').innerHTML=`<defs><clipPath id="g"><path d="M26 70H214L190 384Q189 392 180 392H60Q51 392 50 384Z"/></clipPath></defs><path d="M150 10L128 390" stroke="#F2785C" stroke-width="11" stroke-linecap="round"/><g clip-path="url(#g)"><rect width="240" height="400" fill="#fff" opacity=".5"/>${C.map((c,i)=>`<rect class="l" x="0" y="${392-(i+1)*37.5}" width="240" height="38.5" fill="${c}"/>`).join('')}</g><path d="M26 70H214L190 384Q189 392 180 392H60Q51 392 50 384Z" fill="none" stroke="#173F3A" stroke-width="6" stroke-linejoin="round"/><path d="M14 70H226" stroke="#173F3A" stroke-width="10" stroke-linecap="round"/>`;
+function fill(){document.querySelectorAll('.l').forEach((r,i)=>r.style.opacity=i<v?1:0);$('count').textContent=v>=N?`${N} of ${N} visits. Your glass is full, so your reward is ready.`:`${v} of ${N} visits. ${N-v} more to a reward.`;$('add').disabled=v>=N;$('add').style.opacity=v>=N?.45:1}
+$('add').onclick=()=>{v=Math.min(N,v+1);fill()};$('again').onclick=()=>{v=0;fill()};fill();
+const send=(id,ok)=>$(id).onsubmit=e=>{e.preventDefault();const f=e.target.elements;e.target.querySelector('.msg').textContent=f.name.value.trim()&&f.phone.value.trim()?ok:'Add your name and a phone number or email.'};
+send('join','This is a preview, so nothing was saved. On the live site, this starts your card.');send('bk','This is a preview, so nothing was sent. On the live site, this request goes to your inbox.');
+</script></body></html>
