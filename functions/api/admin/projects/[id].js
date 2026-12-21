@@ -61,6 +61,18 @@ export const onRequestPatch = handle(async ({ request, env, params }) => {
     // On completion, ask for a review. The link opens the review form with the client's
     // email and service filled in, so the review gets the "Verified client" badge.
     const reviewUrl = `${origin}/?${new URLSearchParams({ review: "1", email: project.client_email, service: next.service })}#reviews`;
+    // Also point to the public review sites set in /showcase.json (Google, Trustpilot).
+    let siteLines = [];
+    if (completed) {
+      try {
+        const r = await env.ASSETS.fetch(new Request(`${origin}/showcase.json`));
+        const links = r.ok ? (await r.json()).links || {} : {};
+        const ok = u => /^https:\/\/[^\s"'<>]+$/i.test(u || "");
+        siteLines = [["Google", links.google], ["Trustpilot", links.trustpilot]]
+          .filter(([, u]) => ok(u))
+          .map(([label, u]) => `You can also review us on ${label}: ${u}`);
+      } catch {}
+    }
     await notify(env, {
       to: project.client_email,
       subject: completed ? `Your project is complete: ${next.title}` : `Update on ${next.title}`,
@@ -70,7 +82,7 @@ export const onRequestPatch = handle(async ({ request, env, params }) => {
         completed ? "Your project is complete. Thank you for working with AlphaTechForge!" : "",
         completed ? "If you have a minute, we'd really appreciate a short review. It helps other businesses find us, and it only takes a moment." : ""
       ].filter(Boolean),
-      after: completed ? [`You can still see everything about this project in your portal: ${portalUrl}`] : [],
+      after: completed ? [...siteLines, `You can still see everything about this project in your portal: ${portalUrl}`] : [],
       button: completed ? { label: "Leave a review", url: reviewUrl } : { label: "See it in your portal", url: portalUrl }
     });
   }
