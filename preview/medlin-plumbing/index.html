@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medlin Plumbing Service | Residential plumber in Joliet, IL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Medlin Plumbing Service, a residential plumbing company in Joliet, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: the house with its walls off. Red is hot, blue is cold, amber is gas, and nothing else on the page uses those colors decoratively. */
+:root{--por:#F4F7F9;--line:#CBD5DD;--ink:#14253D;--soft:#52637A;--hot:#D33C2C;--cold:#1F66CF;--gas:#D99A00}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--por);color:var(--ink);font:18px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+h1,h2,h3,p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding:0 max(4vw,18px)}
+.note{background:var(--ink);color:#fff;font-size:14px;padding:9px 18px;text-align:center}
+:focus-visible{outline:3px solid var(--cold);outline-offset:3px}
+header .w{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
+.name{font-weight:700;font-size:22px;line-height:1.1;text-decoration:none}
+.call{font-weight:700;text-decoration:none;border:2px solid var(--ink);padding:10px 16px;white-space:nowrap}
+.call:hover{background:var(--ink);color:#fff}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:20px 60px;align-items:end;padding-top:34px;padding-bottom:30px}
+h1{font-size:clamp(44px,7vw,92px);line-height:.96;letter-spacing:-.035em;font-weight:700}
+.top p{font-size:20px;color:var(--soft);max-width:32em}
+.cut{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:#fff}
+.pic{border-right:2px solid var(--ink);display:flex;align-items:center;padding:18px}
+.pic svg{width:100%;height:auto;display:block}
+.pipe{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,stroke-width .25s}
+.h{stroke:var(--hot)}.c{stroke:var(--cold)}.g{stroke:var(--gas)}
+.st{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fx{fill:#fff;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;transition:fill .25s}
+.sel .pipe{opacity:.16}.sel .pipe.on{opacity:1;stroke-width:9}.sel .fx.on{fill:#FFE9A8}
+.jobs button{display:block;width:100%;text-align:left;font:600 20px "Familjen Grotesk",sans-serif;color:var(--ink);background:none;border:0;padding:16px 22px;cursor:pointer}
+.jobs>div{border-bottom:1px solid var(--line)}.jobs>div:last-child{border:0}
+.jobs button:hover{background:var(--por)}
+.jobs button[aria-expanded=true]{background:var(--ink);color:#fff}
+.jobs p{padding:14px 22px 18px;font-size:17px;color:var(--soft)}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;padding-top:14px;padding-bottom:14px;font-size:16px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:26px;height:6px;border-radius:3px;margin-right:9px;vertical-align:middle;background:var(--k)}
+.who{display:grid;grid-template-columns:1fr 1.35fr;gap:30px 60px;padding-top:90px;padding-bottom:90px}
+h2{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.03em}
+.who div p+p{margin-top:16px}.who div p:first-child{font-size:25px;line-height:1.35}
+.ask{background:var(--ink);color:#fff;padding:76px 0}
+.ask .w{display:grid;grid-template-columns:1fr 1.35fr;gap:36px 60px}
+.ask .big{display:inline-block;font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-top:18px;letter-spacing:-.02em}
+.ask p{color:#C6D1DF;margin-top:12px}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:600}
+input,textarea{font:18px "Familjen Grotesk",sans-serif;background:none;color:#fff;border:0;border-bottom:2px solid #8295AD;padding:8px 0;width:100%;border-radius:0}
+input:focus,textarea:focus{outline:0;border-color:#fff;box-shadow:0 2px 0 #fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+form button{justify-self:start;font:700 18px "Familjen Grotesk",sans-serif;background:#fff;color:var(--ink);border:0;padding:15px 26px;cursor:pointer}
+form button:hover{background:#DCE6F2}.ask :focus-visible{outline-color:#fff}
+.msg{min-height:1.5em;margin:0}
+footer{padding:28px 0;font-size:16px;color:var(--soft)}
+@media(max-width:860px){.top,.cut,.who,.ask .w{grid-template-columns:1fr}.pic{border-right:0;border-bottom:2px solid var(--ink);padding:10px}.top{padding-top:14px}.who{padding-top:60px;padding-bottom:60px}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.name{font-size:19px}.call{padding:9px 11px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not Medlin Plumbing Service's official website.</div>
+<header><div class="w"><a class="name" href="#top">Medlin Plumbing Service</a><a class="call" href="tel:+18154057120">(815) 405-7120</a></div></header>
+<main id="top">
+<div class="w top"><h1>From one faucet to the whole house.</h1><p>Residential plumbing in Joliet, Illinois. Repairs, remodels, additions and new construction. Pick a job below to see where it runs in your home.</p></div>
+<div class="cut">
+<div class="pic"><svg id="house" viewBox="0 0 1000 570" role="img" aria-label="Cutaway drawing of a house showing its hot, cold and gas lines">
+<rect x="0" y="400" width="1000" height="170" fill="#E9EEF2"/><path d="M200 400H680V545H200Z" fill="#fff"/>
+<path class="st" d="M0 400H200M860 400H1000M200 150V545H680V150M170 162L440 30L710 162M200 275H680M200 400H860M680 270H872M860 270V400"/>
+<path class="pipe c" data-j="fix repipe" d="M0 470H230V505H440V262H300M440 262H590V245M440 380H330V352M440 380V262"/>
+<path class="pipe h" data-j="heat fix repipe" d="M530 440V425H456V248H318V262M456 248H575M456 366H345V352"/>
+<path class="pipe c" data-j="heat" d="M440 505H505V440"/>
+<path class="pipe c" data-j="base" d="M505 505H640V488M588 505V500"/><path class="pipe h" data-j="base" d="M530 425H628V470"/>
+<path class="pipe c" data-j="sump" d="M262 520V418H150V440"/>
+<path class="pipe g" data-j="gas" d="M985 470H770V345M900 470V372M770 470H550V500"/>
+<path class="fx" data-j="fix repipe" d="M232 238H330V256Q330 272 314 272H248Q232 272 232 256Z"/>
+<path class="fx" data-j="fix repipe" d="M562 236H618V250H562ZM584 250H596V274H584Z"/>
+<path class="fx" data-j="fix" d="M232 340H410V352H232ZM240 352H402V398H240Z"/><path class="st" d="M338 340V318Q338 308 326 308H318V318"/>
+<path class="fx" data-j="heat" d="M494 440H548V526H494Z"/><path class="st" d="M508 526V544M534 526V544M510 474H532"/>
+<path class="fx" data-j="sump" d="M240 520H286V544H240Z"/>
+<path class="fx" data-j="base" d="M576 470H590V500H576ZM576 500H612Q612 522 598 526V544H580V526Z"/><path class="fx" data-j="base" d="M622 470H662V482H622ZM637 482H647V544H637Z"/>
+<path class="fx" data-j="gas" d="M740 300H800V345H740Z"/><path class="st" d="M750 314H790M750 328H790"/>
+<path class="fx" data-j="gas" d="M870 350Q870 326 900 326Q930 326 930 350ZM866 350H934V366H866Z"/><path class="st" d="M880 366L872 400M920 366L928 400"/>
+<path class="st" d="M470 398V310H530V398M250 180H300V220H250ZM580 180H630V220H580Z"/>
+</svg></div>
+<div class="jobs" id="jobs"></div></div>
+<div class="w key"><span style="--k:var(--hot)">Hot water</span><span style="--k:var(--cold)">Cold water</span><span style="--k:var(--gas)">Gas</span></div>
+<section class="w who"><h2>A Joliet company that works on homes</h2><div><p>Shawn Medlin started Medlin Plumbing Service in 2016. The work is residential, from a single fixture to plumbing a new house.</p><p>Remodeling? Get the plumbing planned before the walls close up. The same goes for additions and new construction.</p></div></section>
+</main>
+<section class="ask" id="ask"><div class="w"><div><h2>Tell us what's going on</h2><a class="big" href="tel:+18154057120">(815) 405-7120</a><p>Water where it shouldn't be? Call instead of filling out the form.</p></div>
+<form novalidate><label>What do you need done?<textarea name="job" rows="2"></textarea></label><div class="two"><label>Your name<input name="name" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label></div><button>Ask for a quote</button><p class="msg" role="status"></p></form></div></section>
+<footer><div class="w">Medlin Plumbing Service LLC, Joliet, Illinois. Website concept designed by AlphaTechForge.</div></footer>
+<script>
+const J=[['fix','Faucets and fixtures','Kitchen and bathroom faucets, garbage disposals and other fixtures, replaced or repaired.'],['heat','Water heaters','Standard tanks and tankless systems, installed or replaced.'],['base','Basement bathrooms','Add a bathroom to your basement, with the plumbing to match.'],['sump','Sump and ejector pumps','The pumps that keep a basement dry and move water up and out.'],['gas','Gas lines','Lines run to a garage, pool or grill, plus gas line repair.'],['repipe','Whole-house repipes','Old supply lines swapped out through the whole home.']];
+const box=document.getElementById('jobs'),svg=document.getElementById('house');
+box.innerHTML=J.map(([k,t,d])=>`<div><button data-k="${k}" aria-expanded="false" aria-controls="p-${k}">${t}</button><p id="p-${k}" hidden>${d}</p></div>`).join('');
+function pick(k){box.querySelectorAll('button').forEach(b=>{const on=b.dataset.k===k;b.setAttribute('aria-expanded',on);b.nextElementSibling.hidden=!on});svg.classList.toggle('sel',!!k);svg.querySelectorAll('[data-j]').forEach(e=>e.classList.toggle('on',!!k&&e.dataset.j.split(' ').includes(k)))}
+box.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.getAttribute('aria-expanded')==='true'?null:b.dataset.k)};pick('heat');
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target,m=f.querySelector('.msg');const n=f.elements.name.value.trim(),p=f.elements.phone.value.trim();m.textContent=n&&p?'This is a preview, so nothing was sent. On the live site, this request goes to your inbox.':'Add your name and phone number so we can call you back.'};
+</script></body></html>

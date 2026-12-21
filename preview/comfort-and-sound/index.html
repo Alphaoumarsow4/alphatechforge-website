@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comfort and Sound Insulation | Wilmington, IL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Comfort and Sound Insulation in Wilmington, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* Concept: one wall down the middle of the page. Loud room on the left, quiet room on the right. Drag to fill the wall. */
+:root{--plum:#33233F;--plum2:#4A3559;--quiet:#E7E4EE;--fluff:#F4CB57;--stud:#C99E6B;--white:#fff;--mute:#665B70}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--quiet);color:var(--plum);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}a{color:inherit}:focus-visible{outline:3px solid var(--fluff);outline-offset:3px}
+.note{background:var(--fluff);font-size:14px;font-weight:500;padding:8px 18px;text-align:center}
+.wall{display:grid;grid-template-columns:1fr clamp(76px,13vw,190px) 1fr;min-height:min(78vh,700px)}
+.a{background:var(--plum);color:var(--white);padding:34px clamp(18px,4vw,60px) 44px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.b{padding:34px clamp(18px,4vw,60px) 44px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.nm{font-weight:900;font-size:21px;line-height:1.15}
+.b .tel{align-self:flex-end;font-weight:700;font-size:20px;text-decoration-thickness:2px;text-underline-offset:5px}
+h1{font-size:clamp(38px,6vw,86px);line-height:.95;letter-spacing:-.045em;font-weight:900}
+.b h1,.b .h{font-size:clamp(38px,6vw,86px);line-height:.95;letter-spacing:-.045em;font-weight:900;transition:opacity .2s}
+.cav{position:relative;background:#22172B;border-left:14px solid var(--white);border-right:14px solid var(--white);overflow:hidden}
+.cav svg{position:absolute;inset:0;width:100%;height:100%}
+.lvl{background:var(--white);padding:26px clamp(18px,4vw,60px);display:grid;grid-template-columns:auto 1fr auto;gap:10px 28px;align-items:center}
+.lvl label{font-weight:700;font-size:19px}.lvl output{color:var(--mute);min-width:15em}
+input[type=range]{width:100%;height:44px;accent-color:var(--plum);cursor:ew-resize}
+.w{max-width:1100px;margin:auto;padding:0 max(5vw,18px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:0}
+.two section{padding:74px clamp(18px,4vw,60px)}.two section:first-child{border-right:14px solid var(--white)}
+h2{font-size:clamp(30px,3.6vw,46px);line-height:1.02;letter-spacing:-.035em;font-weight:900}
+.two p{margin-top:16px;font-size:19px;max-width:30em}
+.mat{background:var(--white);padding:78px 0}
+table{width:100%;border-collapse:collapse;margin-top:30px}th,td{text-align:left;padding:18px 18px 18px 0;border-top:2px solid var(--quiet);vertical-align:top}
+tbody th{font-size:22px;font-weight:700;width:32%}
+.go{padding:78px 0}.go .w{display:grid;grid-template-columns:1fr 1fr;gap:40px 70px}
+.go li{list-style:none}.go ul{padding:0;margin-top:20px;color:var(--mute)}
+form{display:grid;gap:14px}form label{font-weight:700;display:grid;gap:5px}
+form input,form select{font:17px "Schibsted Grotesk",sans-serif;color:var(--plum);background:var(--white);border:2px solid var(--white);padding:12px 14px;border-radius:0;width:100%}
+form input:focus,form select:focus{border-color:var(--plum);outline:0}
+form button{font:700 18px "Schibsted Grotesk",sans-serif;background:var(--plum);color:#fff;border:0;padding:16px;cursor:pointer}form button:hover{background:var(--plum2)}
+.msg{min-height:1.6em}footer{background:var(--plum);color:var(--quiet);padding:28px 0;font-size:15px}
+@media(max-width:760px){.wall{grid-template-columns:1fr;grid-template-rows:auto 96px auto;min-height:0}.cav{border:0;border-top:10px solid #fff;border-bottom:10px solid #fff}.a,.b{padding-top:24px;padding-bottom:30px;gap:26px}.b{flex-direction:column-reverse}.b .tel{align-self:flex-start}.lvl{grid-template-columns:1fr}.two,.go .w{grid-template-columns:1fr}.two section{padding-top:50px;padding-bottom:50px}.two section:first-child{border-right:0;border-bottom:10px solid #fff}tbody th{display:block;width:auto;padding-bottom:0}tbody td{display:block;border:0;padding-top:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not Comfort and Sound Insulation's official website.</div>
+<main>
+<section class="wall"><div class="a"><p class="nm">Comfort and Sound Insulation</p><h1>Next door is loud.</h1></div><div class="cav" aria-hidden="true"><svg id="s" preserveAspectRatio="none"></svg></div><div class="b"><a class="tel" href="tel:+18159546812">(815) 954-6812</a><p class="h" id="q"></p></div></section>
+<div class="lvl"><label for="r">Fill the wall</label><input id="r" type="range" min="0" max="100" value="20"><output id="o" for="r"></output></div>
+<div class="two"><section><h2>Comfort</h2><p>Rooms that are always too hot or too cold usually have gaps, thin insulation or both. We insulate and air seal new and existing buildings.</p></section><section><h2>Sound</h2><p>Voices, footsteps and TVs travel through empty cavities. We treat walls between units, rooms and offices so less of it gets through.</p></section></div>
+<section class="mat"><div class="w"><h2>What goes in the wall</h2><table><tbody><tr><th scope="row">Cellulose</th><td>Loose fill that packs into closed walls and attics, so it suits buildings that are already finished.</td></tr><tr><th scope="row">Spray foam</th><td>Expands to fill gaps, insulating and sealing in one step.</td></tr><tr><th scope="row">Fiberglass</th><td>Fits between open studs and joists, common in new construction.</td></tr><tr><th scope="row">Air sealing</th><td>Closes the small leaks around framing, pipes and wiring.</td></tr><tr><th scope="row">Insulation removal</th><td>Clears out old material before new insulation goes in.</td></tr></tbody></table></div></section>
+<section class="go"><div class="w"><div><h2>Tell us about the building</h2><ul><li>Based in Wilmington, working across the Chicago area</li><li>Homes and commercial buildings</li><li>23+ years of training in heat and sound problems</li></ul></div><form novalidate><label>The problem<select name="p"><option>It's too noisy</option><option>It's too hot or cold</option><option>Both</option><option>I'm building something new</option></select></label><label>Your name<input name="name" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><button>Ask for an estimate</button><p class="msg" role="status"></p></form></div></section>
+</main><footer><div class="w">Comfort and Sound Insulation, Wilmington, Illinois. Website concept designed by AlphaTechForge.</div></footer>
+<script>
+const s=document.getElementById('s'),R=document.getElementById('r'),q=document.getElementById('q'),o=document.getElementById('o'),hz=matchMedia('(max-width:760px)');
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+function draw(){sd=7;const v=R.value/100,b=s.parentNode.getBoundingClientRect(),W=b.width,H=b.height;s.setAttribute('viewBox',`0 0 ${W} ${H}`);let h='';
+const flat=hz.matches,L=flat?W:H,D=flat?H:W;
+/* fluff */const n=Math.round(L*D/330);for(let i=0;i<n;i++){const u=rnd(),l=rnd(),z=16+rnd()*20,c=rnd()>.5?'#F4CB57':'#E9B93C';if(u>v)continue;const x=flat?u*W:l*W,y=flat?l*H:H-u*H;h+=`<circle cx="${x.toFixed()}" cy="${y.toFixed()}" r="${z.toFixed()}" fill="${c}"/>`}
+/* sound lines */const amp=1-v;for(let k=1;k<7;k++){const at=L*k/7,seg=[];for(let d=0;d<=D;d+=4){const damp=1-v*(d/D);const a=11*damp*Math.sin(d/9+k);seg.push(flat?`${(at+a).toFixed(1)} ${d}`:`${d} ${(at+a).toFixed(1)}`)}h+=`<polyline points="${seg.join(' ')}" fill="none" stroke="#fff" stroke-width="3" opacity="${(.25+.65*amp).toFixed(2)}"/>`}
+s.innerHTML=h;
+q.textContent=v<.35?'So is your room.':v<.8?'Your room is calmer.':'Your room is quiet.';q.style.fontWeight=900;
+o.textContent=v<.05?'Empty cavity':v<.35?'Mostly empty cavity':v<.8?'Partly filled':'Filled'}
+R.oninput=draw;addEventListener('resize',draw);draw();
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements;e.target.querySelector('.msg').textContent=f.name.value.trim()&&f.phone.value.trim()?'This is a preview, so nothing was sent. On the live site, this request goes to your inbox.':'Add your name and phone number so we can call you back.'};
+</script></body></html>

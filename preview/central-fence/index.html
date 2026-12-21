@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Fence | Fence installation and repair in Newark, IL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Central Fence, a family fence company in Newark, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: a fence you can change. The fence is the horizon of the page: sky above, lawn below. */
+:root{--sky:#BFDDEB;--lawn:#2F5A33;--mow:#3B6B3E;--ink:#1D2A20;--white:#fff;--post:#8A5A34;--sun:#FFD25A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--lawn);color:var(--white);font:19px/1.5 "Zilla Slab",Georgia,serif}
+h1,h2,h3,p{margin:0}a{color:inherit}.w{max-width:1120px;margin:auto;padding:0 max(5vw,18px)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{background:var(--white);color:var(--ink);font:15px/1.4 "Zilla Slab",serif;padding:8px 18px;text-align:center}
+.sky{background:var(--sky);color:var(--ink);text-align:center;padding-top:26px;overflow:hidden}
+.sky .nm{font-weight:700;font-size:25px}
+h1{font-size:clamp(46px,8.2vw,112px);line-height:.92;font-weight:700;letter-spacing:-.035em;margin:clamp(26px,5vw,58px) auto 18px;max-width:16ch;text-wrap:balance}
+.sky .in{font-size:21px;max-width:33em;margin:0 auto}
+.pick{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin:30px 0 26px}
+fieldset{border:0;padding:0;margin:0;display:flex;background:var(--white);border-radius:4px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:12px 18px;font-weight:600;cursor:pointer;border-radius:4px}
+fieldset input:checked+span{background:var(--ink);color:var(--white)}
+fieldset input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.run{height:clamp(190px,27vw,330px);position:relative;border-bottom:14px solid var(--mow)}
+.run svg{position:absolute;left:0;bottom:0;width:100%;height:100%;display:block}
+.say{background:var(--mow);padding:22px 0;font-size:21px;text-align:center}
+.say b{font-weight:700}
+.own{display:grid;grid-template-columns:1.2fr 1fr;gap:34px 70px;padding-top:88px;padding-bottom:88px;align-items:start}
+h2{font-size:clamp(36px,5vw,62px);line-height:.98;letter-spacing:-.03em;font-weight:700}
+.own p{font-size:22px}.own p+p{margin-top:18px}
+.also{background:var(--white);color:var(--ink);padding:78px 0}
+.also dl{margin:36px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:30px 60px}
+.also dt{font-weight:700;font-size:26px}.also dd{margin:4px 0 0;max-width:28em}
+.pics{margin-top:54px;border:2px dashed var(--post);padding:30px;text-align:center}
+.est{background:var(--sun);color:var(--ink);padding:76px 0}
+.est .w{max-width:820px}.est form{margin-top:30px;font-size:clamp(23px,3.1vw,33px);line-height:1.75;font-weight:500}
+.est input,.est select{font:600 1em "Zilla Slab",serif;color:var(--ink);background:none;border:0;border-bottom:3px solid var(--ink);border-radius:0;padding:0 4px;max-width:100%}
+.est input{width:9.5em}.est input:focus,.est select:focus{outline:0;background:#fff}
+.est button{display:block;font:700 21px "Zilla Slab",serif;background:var(--ink);color:#fff;border:0;border-radius:4px;padding:15px 28px;margin-top:30px;cursor:pointer}
+.est button:hover{background:var(--lawn)}
+.msg{font-size:19px;min-height:1.5em;margin-top:12px}
+.tel{font-weight:700;white-space:nowrap}
+footer{padding:34px 0;text-align:center;font-size:17px}
+@media(max-width:780px){.own,.also dl{grid-template-columns:1fr}.own{padding-top:60px;padding-bottom:60px}fieldset span{padding:11px 13px;font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not Central Fence's official website.</div>
+<main>
+<section class="sky"><div class="w"><p class="nm">Central Fence</p><h1>Try a fence on.</h1><p class="in">Pick a material and a height. We'll measure the real one, show you the layout and give you a free estimate.</p>
+<div class="pick" id="pick"><fieldset><legend>Material</legend><label><input type="radio" name="m" value="wood" checked><span>Wood</span></label><label><input type="radio" name="m" value="vinyl"><span>Vinyl</span></label><label><input type="radio" name="m" value="alum"><span>Aluminum</span></label><label><input type="radio" name="m" value="chain"><span>Chain link</span></label></fieldset>
+<fieldset><legend>Height</legend><label><input type="radio" name="t" value="4"><span>4 ft</span></label><label><input type="radio" name="t" value="6" checked><span>6 ft</span></label></fieldset></div></div>
+<div class="run"><svg id="f" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1600 330" role="img"></svg></div></section>
+<p class="say" id="say" aria-live="polite"></p>
+<section class="w own"><h2>The owners quote it, and the owners build it.</h2><div><p>Central Fence is a small family business in Newark, Illinois. We don't hand your yard to third-party installers.</p><p>Before we start, you'll see the full layout. If you need help with the permit, ask us.</p></div></section>
+<section class="also"><div class="w"><h2>What we take on</h2><dl><div><dt>New fences</dt><dd>Wood, vinyl, aluminum and chain link, for homes and businesses.</dd></div><div><dt>Gates</dt><dd>Installed with a new fence or added to the one you have.</dd></div><div><dt>Repairs</dt><dd>For fences and gates that are leaning, broken or worn out.</dd></div><div><dt>Removal</dt><dd>We can take down the old fence and haul it away.</dd></div></dl><p class="pics">Your own job photos go here on the finished site.</p></div></section>
+<section class="est" id="est"><div class="w"><h2>Get a free estimate</h2><form novalidate>
+My name is <input name="name" aria-label="Your name" autocomplete="name">. I'd like a <select name="mat" aria-label="Fence material"><option value="wood">wood</option><option value="vinyl">vinyl</option><option value="alum">aluminum</option><option value="chain">chain link</option></select> fence, and the job is in <input name="town" aria-label="Town" autocomplete="address-level2">. Call me at <input name="phone" aria-label="Phone number" type="tel" autocomplete="tel">.
+<button>Request my estimate</button><p class="msg" role="status"></p></form><p>Or call <a class="tel" href="tel:+16302709248">(630) 270-9248</a>.</p></div></section></main>
+<footer><div class="w">Central Fence LLC, Newark, Illinois. Website concept designed by AlphaTechForge.</div></footer>
+<script>
+const T={wood:['Wood','Warm and solid. A 6-foot run gives you full privacy.'],vinyl:['Vinyl','Clean panels that never need paint or stain.'],alum:['Aluminum','Marks the edge of the yard without hiding it.'],chain:['Chain link','A simple, open fence for keeping kids and dogs in.']};
+const S=document.getElementById('f'),r=(x,y,w,h,c,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${e}/>`;
+function draw(){const m=document.querySelector('[name=m]:checked').value,t=+document.querySelector('[name=t]:checked').value,h=t===6?270:180,y=330-h;let o='';
+if(m==='wood'){const c=['#B9783F','#C48549','#AD6D37','#BE7E44'];for(let x=0,i=0;x<1600;x+=40,i++)o+=`<path d="M${x+1} 330V${y+12}L${x+10} ${y}H${x+29}L${x+38} ${y+12}V330Z" fill="${c[i*7%4]}"/>`;for(const q of[.2,.8])for(let x=20;x<1600;x+=40)o+=`<circle cx="${x}" cy="${y+h*q}" r="2.5" fill="#5F3A1B"/>`}
+if(m==='vinyl'){for(let x=0;x<1600;x+=200){for(let i=0;i<8;i++)o+=r(x+20+i*22.5,y+24,22.5,h-24,i%2?'#F4F7F8':'#E9EEF0');o+=r(x,y+16,200,18,'#fff')+r(x,312,200,18,'#fff')+r(x,y+4,20,h-4,'#fff','stroke="#CDD7DB"')+`<path d="M${x-4} ${y+6}L${x+10} ${y-8}L${x+24} ${y+6}Z" fill="#fff" stroke="#CDD7DB"/>`}}
+if(m==='alum'){const k='#1D2320';for(let x=0;x<1600;x+=25)o+=`<path d="M${x+3} 324V${y+14}L${x+6} ${y+2}L${x+9} ${y+14}V324Z" fill="${k}"/>`;for(const q of[y+26,y+58,300])o+=r(0,q,1600,8,k);for(let x=0;x<1600;x+=200)o+=r(x-7,y,16,h,k)}
+if(m==='chain'){o+=`<defs><pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13L13 0L26 13L13 26Z" fill="none" stroke="#6E7C82" stroke-width="2"/></pattern></defs>`+r(0,y+8,1600,h-8,'url(#d)')+r(0,y+2,1600,9,'#87969C');for(let x=60;x<1600;x+=230)o+=r(x,y-4,12,h+4,'#87969C')}
+S.innerHTML=o;S.setAttribute('aria-label',`A ${t}-foot ${T[m][0].toLowerCase()} fence`);
+document.getElementById('say').innerHTML=`<span class="w" style="display:block"><b>${T[m][0]}, ${t} ft.</b> ${m==='wood'&&t===4?'Warm and solid, and low enough to talk over.':T[m][1]}</span>`;document.querySelector('[name=mat]').value=m}
+document.getElementById('pick').onchange=draw;draw();
+document.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements;e.target.querySelector('.msg').textContent=f.name.value.trim()&&f.phone.value.trim()?'This is a preview, so nothing was sent. On the live site, this request goes to your inbox.':'Add your name and phone number so we can call you back.'};
+</script></body></html>

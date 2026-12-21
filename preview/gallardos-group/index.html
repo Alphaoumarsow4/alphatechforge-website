@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallardo's Group Landscape Services | Calumet City, IL</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for Gallardo's Group Landscape Services in Calumet City, Illinois.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Concept: a yard plan seen from above. Add pieces to a bare yard and the same list becomes the quote request. */
+:root{--white:#fff;--leaf:#17402C;--grass:#8DBB55;--dirt:#A98B68;--stone:#B9C0C2;--brick:#B4553B;--pale:#EAF1E3;--mute:#4F6656}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--white);color:var(--leaf);font:17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,p{margin:0}a{color:inherit}:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
+h1,h2,.nm{font-family:"Young Serif",Georgia,serif;font-weight:400}
+.note{background:var(--pale);font-size:14px;padding:8px 18px;text-align:center}
+.page{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);max-width:1500px;margin:auto}
+.plan{position:sticky;top:0;height:100vh;padding:22px;display:flex}
+.plan svg{width:100%;height:auto;aspect-ratio:700/760;max-height:100%;border-radius:22px;display:block;background:var(--dirt)}
+.plan g[data-p]{opacity:0;transform:scale(.94);transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .35s}
+.plan g.on{opacity:1;transform:none}
+.txt{padding:34px max(4vw,20px) 60px clamp(16px,3vw,48px)}
+.hd{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.nm{font-size:22px;line-height:1.15}.hd a{font-weight:700;white-space:nowrap}
+h1{font-size:clamp(42px,5.2vw,78px);line-height:1;letter-spacing:-.02em;margin:clamp(34px,7vh,80px) 0 18px}
+.in{font-size:20px;color:var(--mute);max-width:29em}
+.ls{margin-top:32px;border:0;padding:0}.ls legend{font-weight:700;margin-bottom:8px;padding:0}
+.ls label{display:grid;grid-template-columns:26px 1fr;gap:2px 14px;padding:14px 0;border-top:1px solid #CFDCCB;cursor:pointer}
+.ls input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--leaf)}
+.ls b{font-size:19px}.ls small{grid-column:2;font-size:16px;color:var(--mute)}
+h2{font-size:clamp(30px,3.3vw,44px);line-height:1.08;margin-bottom:14px}
+.blk{margin-top:72px}.blk p{max-width:33em;font-size:18px}
+form{margin-top:72px;background:var(--leaf);color:#fff;border-radius:22px;padding:clamp(22px,3vw,38px)}
+#sum{color:#D3E3CC;margin-bottom:20px;font-size:18px}
+form label{display:block;font-weight:600;margin-top:14px}
+form input{display:block;width:100%;font:17px Figtree,sans-serif;padding:13px 15px;border:0;border-radius:10px;margin-top:6px;color:var(--leaf)}
+form button{margin-top:22px;font:700 18px Figtree,sans-serif;background:var(--grass);color:var(--leaf);border:0;border-radius:10px;padding:15px 24px;cursor:pointer}form button:hover{background:#A5D06C}
+form :focus-visible{outline-color:#fff}.msg{min-height:1.5em;margin-top:12px}
+footer{margin-top:44px;font-size:15px;color:var(--mute)}
+@media(max-width:860px){.page{grid-template-columns:1fr}.plan{height:36vh;padding:0;z-index:2}.plan svg{border-radius:0;height:100%;aspect-ratio:auto}.txt{padding-top:22px}h1{margin-top:28px}.blk,form{margin-top:52px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not Gallardo's Group's official website.</div>
+<div class="page"><div class="plan"><svg id="y" viewBox="0 0 700 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Plan of a yard seen from above, showing the pieces you have picked"></svg></div>
+<main class="txt"><div class="hd"><p class="nm">Gallardo's Group Landscape Services</p><a href="tel:+17086005738">(708) 600-5738</a></div>
+<h1>Plan your yard from above.</h1><p class="in">Add what you'd like and watch the plan fill in. Your picks go straight into the quote request.</p>
+<fieldset class="ls" id="ls"><legend>What should we add?</legend></fieldset>
+<section class="blk"><h2>Then keep it looking good</h2><p>We also mow, fertilize, reseed, and trim trees and bushes, with weekly maintenance if you want it.</p></section>
+<section class="blk"><h2>A small family business</h2><p>We're based in Calumet City and work across the Chicago suburbs and Northwest Indiana.</p></section>
+<form novalidate id="q"><h2>Get a quote for this yard</h2><p id="sum" aria-live="polite"></p><label>Your name<input name="name" autocomplete="name"></label><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label><label>Town<input name="town" autocomplete="address-level2"></label><button>Request my quote</button><p class="msg" role="status"></p></form>
+<footer>Gallardo's Group Landscape Services, Calumet City, Illinois. Website concept designed by AlphaTechForge.</footer></main></div>
+<script>
+const P=[['sod','Sod','A finished lawn as soon as it goes down.',1],['patio','Paver patio','A solid place for the table and grill.',1],['wall','Retaining wall','Holds back a slope and frames the yard.',0],['beds','Planting beds and mulch','Shrubs and flowers with a clean edge.',1],['stone','Decorative stone','Low upkeep for paths and side yards.',0]];
+let sd=11;const n=()=>(sd=sd*16807%2147483647)/2147483647;
+let g='';for(let i=0;i<170;i++)g+=`<circle cx="${(n()*700).toFixed()}" cy="${(n()*760).toFixed()}" r="${(1+n()*2.6).toFixed(1)}" fill="#8E7253"/>`;
+let sod='<path d="M0 150H700V760H0Z" fill="#8DBB55"/>';for(let i=0;i<9;i+=2)sod+=`<rect x="${i*78}" y="150" width="78" height="610" fill="#81AF4B"/>`;
+let pat='<rect x="196" y="150" width="308" height="216" fill="#8F3F2A"/>';for(let r=0;r<9;r++)for(let c=-1;c<7;c++){const x=196+c*51.3+(r%2?25.6:0),a=Math.max(x,196),b=Math.min(x+49,504);if(b>a)pat+=`<rect x="${a.toFixed(1)}" y="${151+r*24}" width="${(b-a).toFixed(1)}" height="22" fill="${['#B4553B','#C06448','#A94D35'][(r*3+c+9)%3]}"/>`}
+pat+='<circle cx="350" cy="258" r="42" fill="#fff"/><g fill="#17402C"><circle cx="350" cy="194" r="13"/><circle cx="350" cy="322" r="13"/><circle cx="286" cy="258" r="13"/><circle cx="414" cy="258" r="13"/></g>';
+let wall='';for(let i=0;i<20;i++){const t=i/19,x=20+t*660,y=640-Math.sin(t*Math.PI)*70,a=Math.atan2(-Math.cos(t*Math.PI)*70*Math.PI,660)*57.3;wall+=`<rect x="${x-17}" y="${y-13}" width="33" height="25" rx="4" fill="${i%2?'#9AA3A6':'#AEB6B8'}" stroke="#6D7679" transform="rotate(${a.toFixed(1)} ${x} ${y})"/>`}
+let bed='<path d="M0 380Q92 400 84 480Q76 560 0 574Z M700 380Q600 396 612 480Q624 566 700 574Z" fill="#5B3B28"/>';[[34,416,27],[52,470,22],[28,520,29],[668,418,28],[646,476,22],[674,528,27]].forEach(([x,y,r],i)=>{bed+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#23593C"/><circle cx="${x-5}" cy="${y-5}" r="${r*.62}" fill="#33734F"/>`;if(i%3===1)for(let k=0;k<6;k++)bed+=`<circle cx="${x+Math.cos(k)*r*.6}" cy="${y+Math.sin(k)*r*.6}" r="5" fill="#F3B6C4"/>`});
+let st='<path d="M504 200H700V292H504Z" fill="#CDD2D3"/>';for(let i=0;i<240;i++)st+=`<circle cx="${(510+n()*186).toFixed()}" cy="${(205+n()*82).toFixed()}" r="${(2.5+n()*3.5).toFixed(1)}" fill="${['#fff','#AAB2B4','#8F999C'][i%3]}"/>`;for(const x of[540,600,660])st+=`<rect x="${x-20}" y="226" width="42" height="42" rx="8" fill="#8F999C"/>`;
+const D={sod,patio:pat,wall,beds:bed,stone:st};
+document.getElementById('y').innerHTML=g+['sod','stone','beds','patio','wall'].map(k=>`<g data-p="${k}">${D[k]}</g>`).join('')+'<path d="M0 0H700V150H0Z" fill="#E9ECEC"/><path d="M0 0H700V128H0Z" fill="#5D686C"/><path d="M0 64H700" stroke="#465054" stroke-width="4"/><rect x="306" y="128" width="88" height="22" fill="#17402C"/>';
+const L=document.getElementById('ls');L.insertAdjacentHTML('beforeend',P.map(([k,t,d,c])=>`<label><input type="checkbox" value="${k}" ${c?'checked':''}><b>${t}</b><small>${d}</small></label>`).join(''));
+function up(){const on=[...L.querySelectorAll('input:checked')].map(i=>i.value);document.querySelectorAll('g[data-p]').forEach(e=>e.classList.toggle('on',on.includes(e.dataset.p)));const t=P.filter(p=>on.includes(p[0])).map(p=>p[1].toLowerCase());document.getElementById('sum').textContent=t.length?'Your list: '+t.join(', ')+'.':'Nothing picked yet. Add something to the plan, or just ask us to call.'}
+L.onchange=up;up();
+document.getElementById('q').onsubmit=e=>{e.preventDefault();const f=e.target.elements;e.target.querySelector('.msg').textContent=f.name.value.trim()&&f.phone.value.trim()?'This is a preview, so nothing was sent. On the live site, this request goes to your inbox.':'Add your name and phone number so we can call you back.'};
+</script></body></html>
