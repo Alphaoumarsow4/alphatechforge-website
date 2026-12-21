@@ -994,6 +994,19 @@ dialog::backdrop{background:#04060ad0;backdrop-filter:blur(3px)}
   $('#review-open').addEventListener('click', openReview);
   document.querySelectorAll('[data-review-open]').forEach(b => b.addEventListener('click', openReview));
   $('#review-close').addEventListener('click', () => rDlg.close());
+  // Review links from the "project complete" email: /?review=1&email=...&service=...#reviews
+  // open the form with the client's email and service already filled in.
+  (() => {
+    const q = new URLSearchParams(location.search);
+    if (q.get('review') !== '1') return;
+    const email = (q.get('email') || '').slice(0, 150);
+    const service = q.get('service') || '';
+    if (email) $('#review-email').value = email;
+    const sel = $('#review-service');
+    if (service && [...sel.options].some(o => o.value === service)) sel.value = service;
+    history.replaceState(null, '', location.pathname + location.hash);
+    openReview();
+  })();
   rDlg.addEventListener('click', e => { if (e.target === rDlg) rDlg.close(); });
   rForm.addEventListener('submit', async e => {
     e.preventDefault();
