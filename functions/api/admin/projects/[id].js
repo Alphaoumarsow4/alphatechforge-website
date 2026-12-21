@@ -57,7 +57,7 @@ export const onRequestPatch = handle(async ({ request, env, params }) => {
   if (data.notify && eventText) {
     const origin = new URL(request.url).origin;
     const portalUrl = `${origin}/portal/`;
-    const completed = next.status === "done" && project.status !== "done";
+    const completed = next.status === "done";
     // On completion, ask for a review. The link opens the review form with the client's
     // email and service filled in, so the review gets the "Verified client" badge.
     const reviewUrl = `${origin}/?${new URLSearchParams({ review: "1", email: project.client_email, service: next.service })}#reviews`;
