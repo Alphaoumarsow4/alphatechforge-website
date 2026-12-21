@@ -146,6 +146,7 @@ export function jsonLdHtml(catalog, showcase) {
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    telephone: "+1-929-255-6117",
     name: "AlphaTechForge",
     url: SITE,
     description:
