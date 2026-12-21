@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Thirteen Coffeehouse | Downtown Eustis, Florida</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concept website for One Thirteen Coffeehouse, 113 N Bay Street, Eustis, Florida.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Concept: the page is the shopfront. Sign on top, a window of drinks, a window of food, and a door with a sign that knows the time in Eustis. Then the number 13 made of 13 cups. */
+:root{--brick:#8F2B2B;--brick2:#6E1F20;--lamp:#FFE7A8;--ink:#2B2320;--walk:#DAD6D1;--white:#fff;--blue:#2F5D7C}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:18px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.note{background:var(--walk);font-size:14px;text-align:center;padding:8px 18px}
+.front{background:var(--brick);color:#fff}
+.cornice{height:22px;background:repeating-linear-gradient(90deg,var(--brick2) 0 26px,#A83A38 26px 52px)}
+.sign{text-align:center;padding:30px 18px 26px;border-bottom:8px solid var(--brick2)}
+h1{font-size:clamp(42px,8.6vw,124px);line-height:.95;letter-spacing:-.01em}
+.sign p{font-size:20px;margin-top:14px}
+.shop{display:grid;grid-template-columns:1fr minmax(230px,290px) 1fr;gap:clamp(14px,2.4vw,34px);max-width:1360px;margin:auto;padding:clamp(18px,2.6vw,38px) clamp(14px,3vw,40px) 0;align-items:end}
+.win{background:var(--lamp);color:var(--ink);border:12px solid var(--ink);padding:26px clamp(18px,2.4vw,34px) 0;min-height:500px;display:flex;flex-direction:column}
+.win h2{font-size:38px;line-height:1}
+.win ul{list-style:none;padding:0;margin:16px 0 22px}
+.win li{padding:9px 0;border-bottom:1px solid #C9A75A;font-weight:600;font-size:19px}
+.win li small{display:block;font-weight:400;font-size:16px}
+.sill{margin:auto calc(-1*clamp(18px,2.4vw,34px)) 0;display:block;width:calc(100% + 2*clamp(18px,2.4vw,34px))}
+.door{background:var(--ink);padding:16px 16px 0;min-height:590px;display:flex;flex-direction:column}
+.num{text-align:center;font:400 46px/1 Gloock,serif;color:var(--lamp);padding:4px 0 14px}
+.pane{flex:1;background:#F6D98B;color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:0 12px 20px;text-align:center}
+.cord{width:92px;height:46px;border:3px solid var(--ink);border-bottom:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--ink)}
+.cord::after{content:"";display:block;width:86px;height:43px;background:#F6D98B;clip-path:polygon(50% 0,100% 100%,0 100%);margin:4px auto 0}
+.open{background:#fff;border:4px solid var(--ink);width:100%;padding:14px 8px 16px}
+.open b{display:block;font:400 42px/1 Gloock,serif}.open.is b{color:#1E6B45}.open:not(.is) b{color:var(--brick)}
+.open span{font-size:16px}
+.pane dl{margin:20px 0;width:100%}.pane dt{font-weight:800}.pane dd{margin:0 0 12px}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;text-align:center;font:700 18px "Hanken Grotesk",sans-serif;text-decoration:none;padding:15px 12px;border:0;cursor:pointer;margin-top:auto}
+.btn:hover{background:#4A3B35}
+.kick{height:44px;margin:0 -16px;background:linear-gradient(#B98A3E,#9B712E);margin-top:16px}
+.walk{height:34px;background:repeating-linear-gradient(90deg,var(--walk) 0 158px,#BDB7B0 158px 161px)}
+.story{max-width:900px;margin:auto;padding:88px max(5vw,18px);text-align:left}
+.story p{font-size:clamp(25px,3.2vw,38px);line-height:1.3;font-family:Gloock,serif}
+.story p+p{font:400 19px/1.6 "Hanken Grotesk",sans-serif;margin-top:22px;max-width:36em}
+.club{background:var(--blue);color:#fff;padding:80px 0}
+.club .in{max-width:1160px;margin:auto;padding:0 max(5vw,18px);display:grid;grid-template-columns:1fr minmax(280px,480px);gap:44px 80px;align-items:center}
+.club h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
+.club p{margin-top:16px;max-width:31em}
+.thir{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1.4vw,16px)}
+.cup{aspect-ratio:1;border-radius:50%;border:0;padding:0;background:#fff;box-shadow:inset 0 0 0 5px #C7D6E1;cursor:pointer;position:relative}
+.cup::after{content:"";position:absolute;inset:15%;border-radius:50%;background:#E3EBF0;transition:background .25s}
+.cup.on::after{background:radial-gradient(circle at 50% 46%,#F0D3A8 0 24%,#8A5630 26% 100%)}
+.cup:focus-visible,.club input:focus-visible,.club button:focus-visible{outline-color:var(--lamp)}
+.stat{font-weight:800;font-size:20px;min-height:1.6em}
+.eg{background:var(--lamp);color:var(--ink);display:inline-block;padding:8px 14px;font-weight:700;font-size:16px}
+form{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:700}input{display:block;width:100%;margin-top:5px;font:17px "Hanken Grotesk",sans-serif;padding:12px 14px;border:0;color:var(--ink)}
+form .btn{grid-column:1/-1;background:var(--lamp);color:var(--ink)}form .btn:hover{background:#fff}
+.msg{grid-column:1/-1;min-height:1.6em;margin:0!important;font-size:16px}
+.more{max-width:1160px;margin:auto;padding:84px max(5vw,18px);display:grid;grid-template-columns:repeat(3,1fr);gap:36px 54px}
+.more h3{font-size:30px;line-height:1.1}.more p{margin-top:8px}
+footer{background:var(--ink);color:#fff;padding:26px max(5vw,18px);font-size:16px}
+@media(max-width:900px){.shop{grid-template-columns:1fr;gap:18px}.door{order:-1;min-height:0}.win{min-height:0}.club .in{grid-template-columns:1fr}.more{grid-template-columns:1fr;padding-top:58px;padding-bottom:58px}.story{padding-top:58px;padding-bottom:58px}.club{padding:58px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="note">Concept preview by AlphaTechForge. This is not One Thirteen Coffeehouse's official website.</div>
+<main>
+<section class="front"><div class="cornice"></div><div class="sign"><h1>One Thirteen Coffeehouse</h1><p>Craft coffee, lite bites and sweet treats in downtown Eustis</p></div>
+<div class="shop">
+<div class="win"><h2>Drinks</h2><ul><li>Latte, cappuccino and cortado</li><li>Shaken espresso<small>Sweetened with brown sugar</small></li><li>Cafe con leche</li><li>Squad 7<small>Espresso in our house blend brew</small></li><li>Matcha and chai lattes</li><li>Refreshers and iced tea</li></ul>
+<svg class="sill" viewBox="0 0 400 92" aria-hidden="true"><rect y="80" width="400" height="12" fill="#B98A3E"/><g fill="#fff"><path d="M60 40H112L106 80H66Z"/><path d="M150 40H202L196 80H156Z"/></g><path d="M112 48q18 2 14 14t-17 9M202 48q18 2 14 14t-17 9" fill="none" stroke="#fff" stroke-width="6"/><path d="M78 28q-8-9 0-16M94 28q-8-9 0-16M168 28q-8-9 0-16M184 28q-8-9 0-16" fill="none" stroke="#B98A3E" stroke-width="4" stroke-linecap="round"/><path d="M268 80V26H322V80Z" fill="#8F2B2B"/><path d="M268 38H322" stroke="#fff" stroke-width="4"/><path d="M338 80V34H384V80Z" fill="#2F5D7C"/><path d="M338 46H384" stroke="#fff" stroke-width="4"/></svg></div>
+<div class="door"><p class="num" aria-hidden="true">113</p><div class="pane"><div class="cord" aria-hidden="true"></div><div class="open" id="open" role="status"><b></b><span></span></div>
+<dl><dt>Hours</dt><dd>8 am to 3 pm, every day</dd><dt>Find us</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=113+N+Bay+St+Eustis+FL+32726">113 N Bay Street</a></dd><dt>Call</dt><dd><a href="tel:+13523605362">(352) 360-5362</a></dd></dl>
+<a class="btn" href="https://one-thirteen-coffeehouse.square.site/">Order ahead</a></div><div class="kick"></div></div>
+<div class="win"><h2>Food</h2><ul><li>Bacon, egg and cheese croissant</li><li>Maple breakfast sandwich<small>Egg, bacon and cheddar in brioche waffles</small></li><li>Chicken salad croissant</li><li>Bagels, plain or everything</li><li>Pastries from The Chocolate Dream<small>Baked locally</small></li><li>Gluten-free muffins and cinnamon rolls</li></ul>
+<svg class="sill" viewBox="0 0 400 92" aria-hidden="true"><rect y="80" width="400" height="12" fill="#B98A3E"/><path d="M34 66Q80 6 134 60Q124 78 104 66Q82 46 64 70Q46 80 34 66Z" fill="#D08A3C"/><path d="M62 40L70 60M84 30L84 50M108 40L98 58" stroke="#A8641F" stroke-width="4"/><circle cx="200" cy="50" r="29" fill="#D9A05B"/><circle cx="200" cy="50" r="10" fill="#FFE7A8"/><path d="M276 52H338L330 80H284Z" fill="#8F2B2B"/><path d="M270 54Q266 34 286 32Q292 14 310 22Q330 16 334 34Q350 40 344 54Z" fill="#A8642B"/><circle cx="296" cy="38" r="4" fill="#2F5D7C"/><circle cx="316" cy="32" r="4" fill="#2F5D7C"/><circle cx="326" cy="44" r="4" fill="#2F5D7C"/></svg></div>
+</div><div class="walk"></div></section>
+<section class="story"><p>At number 113, and built on the values of 1&nbsp;Corinthians&nbsp;13: love, kindness and genuine connection.</p><p>Rae and Daniel Chimento opened the coffeehouse in downtown Eustis. It's locally owned and community fueled, with room to sit down and stay a while.</p></section>
+<section class="club" id="club"><div class="in"><div><h2>Thirteen cups to a reward</h2><p>Every visit fills a cup. Fill all thirteen to earn a reward. Tap the cups to try it.</p><p class="stat" id="stat" aria-live="polite"></p><p class="eg">Example reward: a free drink. You choose the real one.</p><form id="join" novalidate><label>First name<input name="name" autocomplete="given-name"></label><label>Phone or email<input name="phone"></label><button class="btn">Start my card</button><p class="msg" role="status"></p></form></div><div class="thir" id="thir"></div></div></section>
+<section class="more"><div><h3>Beans to take home</h3><p>House blend and Ethiopian whole beans, in 12 oz bags.</p></div><div><h3>Gift cards</h3><p>From $5, for the friend who always buys the first round.</p></div><div><h3>Pup cups</h3><p>Yes, there's something for the dog too.</p></div></section>
+</main><footer>One Thirteen Coffeehouse, 113 N Bay Street, Eustis, Florida. Website concept designed by AlphaTechForge.</footer>
+<script>
+function sign(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])),m=+p.hour*60+ +p.minute,o=m>=480&&m<900,e=document.getElementById('open');e.classList.toggle('is',o);e.querySelector('b').textContent=o?'Open':'Closed';e.querySelector('span').textContent=o?(m>=840?`Closing in ${900-m} min`:'Come on in until 3 pm'):(m<480?'We open at 8 am':'Back tomorrow at 8 am')}
+sign();setInterval(sign,30000);
+/* 13 cups: a 1 (5 cups) and a 3 (8 cups) on a 5 x 5 grid */
+const P=[[1,1],[1,2],[1,3],[1,4],[1,5],[3,1],[4,1],[5,2],[4,3],[3,3],[5,4],[4,5],[3,5]],T=document.getElementById('thir');let n=5;
+T.innerHTML=P.map(([c,r],i)=>`<button type="button" class="cup" style="grid-area:${r}/${c}" aria-label="Cup ${i+1} of 13"></button>`).join('');
+function draw(){[...T.children].forEach((b,i)=>{b.classList.toggle('on',i<n);b.setAttribute('aria-pressed',i<n)});document.getElementById('stat').textContent=n===13?'All 13 filled. Your reward is ready.':`${n} of 13 filled. ${13-n} to go.`}
+T.onclick=e=>{const i=[...T.children].indexOf(e.target);if(i<0)return;n=i+1===n?i:i+1;draw()};draw();
+document.getElementById('join').onsubmit=e=>{e.preventDefault();const f=e.target.elements;e.target.querySelector('.msg').textContent=f.name.value.trim()&&f.phone.value.trim()?'This is a preview, so nothing was saved. On the live site, this starts your card.':'Add your name and a phone number or email.'};
+</script></body></html>
